@@ -425,23 +425,6 @@ code {
   min-width: 0;
 }
 
-.hero-emblem-wrap {
-  --logo-cutout: var(--bg-surface-soft);
-  width: 6rem;
-  height: 6rem;
-  border-radius: 50%;
-  background-color: var(--bg-surface-soft);
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-emblem {
-  width: 4.5rem;
-  height: 4.5rem;
-}
-
 .hero-tagline {
   font-size: 1.125rem;
   font-weight: 600;
@@ -498,45 +481,44 @@ code {
   border-color: var(--primary);
 }
 
-/* Hero Split Layout with App Preview */
+/* Hero Card with Full-Width Feature Graphic Banner */
 .hero-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
-  align-items: center;
-}
-
-.hero-layout > * {
-  min-width: 0;
-}
-
-@media (min-width: 840px) {
-  .hero-layout {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-8);
-    padding: var(--space-8);
-  }
-}
-
-.hero-header-row {
+  padding: 0;
+  overflow: hidden;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4);
-  margin-bottom: var(--space-4);
+  flex-direction: column;
 }
 
-.hero-header-row h1 {
+.hero-banner {
+  background-color: #09464A;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 500;
+}
+
+.hero-content {
+  padding: var(--space-5);
+}
+
+.hero-content h1 {
   margin-bottom: var(--space-1);
 }
 
-.hero-header-row .hero-tagline {
-  margin-bottom: 0;
+@media (min-width: 600px) {
+  .hero-content {
+    padding: var(--space-6);
+  }
 }
 
-.hero-media {
-  display: flex;
-  justify-content: center;
+@media (min-width: 840px) {
+  .hero-content {
+    padding: var(--space-8);
+  }
 }
 
 /* Phone Screenshot Figures (Local Light/Dark Assets) */
@@ -1156,8 +1138,13 @@ code {
     border-color: #CCCCCC;
   }
 
+  .hero-banner,
   .phone-figure {
     break-inside: avoid;
+  }
+
+  .hero-banner {
+    background-color: #FFFFFF;
   }
 
   .phone-frame {

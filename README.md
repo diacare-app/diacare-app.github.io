@@ -1,6 +1,6 @@
 # DiaCycle GitHub Pages (`site/`)
 
-Statische, zweisprachige Webseite (Deutsch & Englisch) für die Android-App **DiaCycle** (`de.diacycle.app`) – bestehend aus Startseite, ausführlicher Funktionsanleitung, Datenschutzerklärung und Impressum im *Modern-Medical*-Designsystem inklusive lokaler Light-/Dark-Screenshots (`site/assets/screens/`), ohne Cookies, Tracking oder externe Ressourcen.
+Statische, zweisprachige Webseite (Deutsch & Englisch) für die Android-App **DiaCycle** (`de.diacycle.app`) – bestehend aus Startseite, ausführlicher Funktionsanleitung, Datenschutzerklärung und Impressum im *Modern-Medical*-Designsystem inklusive sprachspezifischer Feature-Grafiken (`site/assets/feature-graphic-{de,en}-1024x500.png`) und lokaler Light-/Dark-Screenshots (`site/assets/screens/`), ohne Cookies, Tracking oder externe Ressourcen.
 
 ## 1. Seitenstruktur & Play-Store-URLs
 

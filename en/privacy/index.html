@@ -119,7 +119,7 @@
         <ul>
           <li>
             <strong>Component &amp; Variant Settings:</strong> Custom component names (1–40 characters;
-            invisible control and BiDi characters are stripped locally), selected icon from 12 local icons,
+            invisible control and BiDi characters are stripped locally), selected icon from 16 local icons,
             replacement intervals (1 to 20 whole days), active/deactivated status, cycle timestamps, and up
             to 20 optional variants per component with their own names and intervals, including a reference to
             the currently active variant.
@@ -151,9 +151,13 @@
           <strong>Note on Notification Visibility:</strong> When your device is unlocked, local due-date
           reminders and collective alarms display the names of due components in Android notifications.
           DiaCycle marks both notification types as private (<code>VISIBILITY_PRIVATE</code>) and provides a
-          neutral public fallback text without component names for protected lock screens. Whether and to what
-          extent notification content appears on your lock screen is governed by your Android system
-          notification settings.
+          neutral public fallback text without component names for protected lock screens. During active
+          up-to-30-second collective alarm playback, the short-lived playback foreground service
+          (<code>GlobalAlarmPlaybackService</code>, channel <code>diacycle_global_alarm_playback_fgs</code>)
+          additionally displays a generic status notification (“DiaCycle – Alarm tone active”) that contains
+          no component names even when unlocked and is likewise marked <code>VISIBILITY_PRIVATE</code> with a
+          neutral public version. Whether and to what extent notification content appears on your lock screen
+          is governed by your Android system notification settings.
         </p>
 
         <h3>3.2 Storage Location, Bundled Assets, Network Safeguards &amp; Backup Exclusion</h3>
@@ -219,14 +223,20 @@
           <div class="perm-item">
             <dt><code>android.permission.POST_NOTIFICATIONS</code></dt>
             <dd>
-              Displays local due-date reminders and collective replacement alarms using standard Android
-              notification and alarm channels (without Do Not Disturb bypass and without requesting
-              <code>ACCESS_NOTIFICATION_POLICY</code>).
+              Displays visible local due-date reminders and collective replacement alarms using standard
+              Android notification channels (without Do Not Disturb bypass and without requesting
+              <code>ACCESS_NOTIFICATION_POLICY</code>). When collective alarms are enabled, audible alarm
+              playback on Android’s alarm audio stream (<code>USAGE_ALARM</code>) still sounds even if
+              notification permission is denied.
             </dd>
           </div>
           <div class="perm-item">
             <dt><code>android.permission.SCHEDULE_EXACT_ALARM</code></dt>
-            <dd>Schedules exact local reminder and alarm trigger times via Android's <code>AlarmManager</code>.</dd>
+            <dd>
+              Schedules exact local due-date reminders and system alarm-clock triggers
+              (<code>AlarmManager.setAlarmClock</code> for collective alarms and exact wakeups for reminders,
+              each with an automatic idle-safe fallback when permission is unavailable).
+            </dd>
           </div>
           <div class="perm-item">
             <dt><code>android.permission.RECEIVE_BOOT_COMPLETED</code></dt>
@@ -247,6 +257,29 @@
               Hides non-system overlay windows while DiaCycle is open in the foreground to protect displayed
               health data against tapjacking and screen snooping (without accessing data of other apps or the
               device).
+            </dd>
+          </div>
+          <div class="perm-item">
+            <dt><code>android.permission.FOREGROUND_SERVICE</code></dt>
+            <dd>
+              Allows execution of the short-lived, non-exported <code>GlobalAlarmPlaybackService</code> while a
+              collective alarm tone is actively ringing.
+            </dd>
+          </div>
+          <div class="perm-item">
+            <dt><code>android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></dt>
+            <dd>
+              Media-playback foreground service type scoped solely to up-to-30-second local alarm-stream
+              playback so enabled alarms remain audible in the background or after closing DiaCycle from Recent
+              Apps; no permanent background service and no audio recording.
+            </dd>
+          </div>
+          <div class="perm-item">
+            <dt><code>android.permission.WAKE_LOCK</code></dt>
+            <dd>
+              Temporarily keeps the CPU awake during active alarm playback (non-reference-counted
+              <code>PARTIAL_WAKE_LOCK</code> with a hard 35-second safety limit) so the 30-second alarm loop is
+              not interrupted while the screen is off.
             </dd>
           </div>
         </dl>

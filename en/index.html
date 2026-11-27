@@ -47,25 +47,18 @@
 
   <main id="main-content" class="container">
     <section class="card hero-layout" aria-labelledby="hero-title">
+      <div class="hero-banner">
+        <img
+          class="hero-banner-img"
+          src="../assets/feature-graphic-en-1024x500.png"
+          width="1024"
+          height="500"
+          alt="DiaCycle feature graphic: Your Components. Your Rhythm. Preview of the Overview screen in Light and Dark mode with active components and due-date status.">
+      </div>
+
       <div class="hero-content">
-        <div class="hero-header-row">
-          <div class="hero-emblem-wrap" aria-hidden="true">
-            <svg class="hero-emblem" viewBox="0 0 120 120" focusable="false">
-              <path class="logo-ring" d="M60,30.6 A29.4,29.4 0 1,1 60,89.4 A29.4,29.4 0 1,1 60,30.6 Z" />
-              <path class="logo-arc-primary" d="M69.92,20.22 A41,41 0 0,1 79.09,96.28" />
-              <path class="logo-arrow-primary" d="M72.67,98.99 L86.91,101.43 L77.76,87.34 Z" />
-              <path class="logo-arc-accent" d="M50.08,99.78 A41,41 0 0,1 40.91,23.72" />
-              <path class="logo-arrow-accent" d="M47.33,21.01 L33.09,18.57 L42.24,32.66 Z" />
-              <path class="logo-drop" d="M60,36.1 C63.9,42.3 70.05,51.05 73.59,56.22 A16.4,16.4 0 1,1 46.41,56.22 C49.95,51.05 56.1,42.3 60,36.1 Z" />
-              <circle class="logo-cutout" cx="60" cy="65.4" r="6.5" />
-              <circle class="logo-core" cx="60" cy="65.4" r="3.1" />
-            </svg>
-          </div>
-          <div>
-            <h1 id="hero-title">DiaCycle</h1>
-            <p class="hero-tagline">Your Components. Your Rhythm.</p>
-          </div>
-        </div>
+        <h1 id="hero-title">DiaCycle</h1>
+        <p class="hero-tagline">Your Components. Your Rhythm.</p>
         <p class="hero-lead">
           DiaCycle is an Android app (Android 15+) designed to help people with diabetes, parents, and
           caregivers plan replacement intervals for insulin pump and CGM consumables, receive reliable
@@ -82,23 +75,6 @@
           <li class="status-badge">No Tracking &amp; No Ads</li>
         </ul>
       </div>
-
-      <div class="hero-media">
-        <figure class="phone-figure">
-          <div class="phone-frame">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/dashboard-dark.png">
-              <img
-                class="phone-shot"
-                src="../assets/screens/dashboard-light.png"
-                width="824"
-                height="1720"
-                alt="DiaCycle overview showing active components, due-date summary tiles, and quick replacement actions">
-            </picture>
-          </div>
-          <figcaption class="phone-caption">Overview: all active cycles, remaining days, and quick actions at a glance</figcaption>
-        </figure>
-      </div>
     </section>
 
     <section id="how-it-works" class="section-block" aria-labelledby="how-title">
@@ -114,7 +90,7 @@
           <div class="step-body">
             <h3>Create Components &amp; Variants</h3>
             <p>
-              Add up to 20 active components with custom names, 12 local icons, and intervals from 1 to 20
+              Add up to 20 active components with custom names, 16 local icons, and intervals from 1 to 20
               whole calendar days—plus optional variants with individual cycle lengths.
             </p>
           </div>
@@ -137,7 +113,7 @@
             <h3>Receive Reminders &amp; Collective Alarms</h3>
             <p>
               Configure daily due-date reminders and repeating collective alarms independently with separate
-              schedules, audible safety alarm presets, or your own device ringtone.
+              schedules, audible safety alarm presets, or your own device alarm tone.
             </p>
           </div>
         </article>
@@ -178,7 +154,7 @@
           <div class="feature-body">
             <h3>Custom Components &amp; Variants</h3>
             <p>
-              Choose from 12 icons, define intervals of 1 to 20 whole days, and add up to 20 optional
+              Choose from 16 diabetes icons, define intervals of 1 to 20 whole days, and add up to 20 optional
               variants per component—for example, different infusion set or sensor types.
             </p>
           </div>
@@ -214,8 +190,8 @@
             <p>
               Configure reminder and alarm times independently (00:00–23:59), set repeat intervals (5–60
               min.), preview three built-in alarm tones (defaulting to <em>Critical Safety Alarm</em> with a
-              30-second alarm-stream loop and direct “Stop sound” action) or pick your own—resilient across
-              reboots and time-zone changes.
+              30-second alarm-stream loop and direct “Stop sound” action) or pick your own—reliably audible in
+              the background, when closed, and resilient across reboots and time-zone changes.
             </p>
           </div>
         </article>

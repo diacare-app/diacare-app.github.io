@@ -47,25 +47,18 @@
 
   <main id="main-content" class="container">
     <section class="card hero-layout" aria-labelledby="hero-title">
+      <div class="hero-banner">
+        <img
+          class="hero-banner-img"
+          src="./assets/feature-graphic-de-1024x500.png"
+          width="1024"
+          height="500"
+          alt="DiaCycle Feature-Grafik: Deine Komponenten. Dein Rhythmus. Vorschau der Übersicht im Hell- und Dunkelmodus mit aktiven Komponenten und Fälligkeitsstatus.">
+      </div>
+
       <div class="hero-content">
-        <div class="hero-header-row">
-          <div class="hero-emblem-wrap" aria-hidden="true">
-            <svg class="hero-emblem" viewBox="0 0 120 120" focusable="false">
-              <path class="logo-ring" d="M60,30.6 A29.4,29.4 0 1,1 60,89.4 A29.4,29.4 0 1,1 60,30.6 Z" />
-              <path class="logo-arc-primary" d="M69.92,20.22 A41,41 0 0,1 79.09,96.28" />
-              <path class="logo-arrow-primary" d="M72.67,98.99 L86.91,101.43 L77.76,87.34 Z" />
-              <path class="logo-arc-accent" d="M50.08,99.78 A41,41 0 0,1 40.91,23.72" />
-              <path class="logo-arrow-accent" d="M47.33,21.01 L33.09,18.57 L42.24,32.66 Z" />
-              <path class="logo-drop" d="M60,36.1 C63.9,42.3 70.05,51.05 73.59,56.22 A16.4,16.4 0 1,1 46.41,56.22 C49.95,51.05 56.1,42.3 60,36.1 Z" />
-              <circle class="logo-cutout" cx="60" cy="65.4" r="6.5" />
-              <circle class="logo-core" cx="60" cy="65.4" r="3.1" />
-            </svg>
-          </div>
-          <div>
-            <h1 id="hero-title">DiaCycle</h1>
-            <p class="hero-tagline">Deine Komponenten. Dein Rhythmus.</p>
-          </div>
-        </div>
+        <h1 id="hero-title">DiaCycle</h1>
+        <p class="hero-tagline">Deine Komponenten. Dein Rhythmus.</p>
         <p class="hero-lead">
           DiaCycle ist eine Android-App (ab Android 15), die Menschen mit Diabetes sowie Eltern und
           Betreuungspersonen dabei unterstützt, regelmäßige Wechsel von Insulinpumpen- und CGM-Komponenten
@@ -83,23 +76,6 @@
           <li class="status-badge">Kein Tracking &amp; Keine Werbung</li>
         </ul>
       </div>
-
-      <div class="hero-media">
-        <figure class="phone-figure">
-          <div class="phone-frame">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="./assets/screens/dashboard-dark.png">
-              <img
-                class="phone-shot"
-                src="./assets/screens/dashboard-light.png"
-                width="824"
-                height="1720"
-                alt="Übersicht in DiaCycle mit aktiven Komponenten, Fälligkeitsstatus-Kacheln und Schnellaktionen">
-            </picture>
-          </div>
-          <figcaption class="phone-caption">Übersicht: alle aktiven Zyklen, Resttage und Schnellaktionen auf einen Blick</figcaption>
-        </figure>
-      </div>
     </section>
 
     <section id="how-it-works" class="section-block" aria-labelledby="how-title">
@@ -115,7 +91,7 @@
           <div class="step-body">
             <h3>Komponenten &amp; Varianten anlegen</h3>
             <p>
-              Lege bis zu 20 aktive Komponenten mit freiem Namen, passendem Icon aus 12 Symbolen und einem
+              Lege bis zu 20 aktive Komponenten mit freiem Namen, passendem Icon aus 16 Symbolen und einem
               Intervall zwischen 1 und 20 ganzen Tagen an – bei Bedarf ergänzt um optionale Varianten mit
               eigenem Rhythmus.
             </p>
@@ -180,7 +156,7 @@
           <div class="feature-body">
             <h3>Individuelle Komponenten &amp; Varianten</h3>
             <p>
-              Wähle aus 12 Symbolen, lege 1 bis 20 ganze Tage fest und ergänze pro Komponente bis zu 20
+              Wähle aus 16 Diabetes-Symbolen, lege 1 bis 20 ganze Tage fest und ergänze pro Komponente bis zu 20
               optionale Varianten – etwa für unterschiedliche Katheter- oder Sensor-Ausführungen.
             </p>
           </div>
@@ -217,7 +193,8 @@
               Konfiguriere Erinnerung und Alarm unabhängig (00:00–23:59 Uhr), wähle den Wiederholungstakt
               (5–60 Min.), höre drei integrierte Alarmtöne vor (Standard: <em>Kritischer Sicherheits-Alarm</em>
               mit 30-Sekunden-Schleife auf dem Wecker-Kanal und Direktaktion „Ton stoppen“) oder nutze deinen
-              eigenen Alarmton – robust gegen Neustart und Zeitzonenwechsel.
+              eigenen Alarmton – zuverlässig hörbar im Hintergrund, nach dem Schließen der App sowie robust
+              gegen Neustart und Zeitzonenwechsel.
             </p>
           </div>
         </article>

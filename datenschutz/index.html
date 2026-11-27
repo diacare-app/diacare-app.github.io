@@ -120,7 +120,7 @@
         <ul>
           <li>
             <strong>Komponenten- und Variantenkonfiguration:</strong> Frei gewählter Komponentenname (1–40
-            Zeichen; unsichtbare Steuer- und BiDi-Zeichen werden lokal bereinigt), gewähltes Symbol aus 12
+            Zeichen; unsichtbare Steuer- und BiDi-Zeichen werden lokal bereinigt), gewähltes Symbol aus 16
             lokalen Icons, definiertes Wechselintervall (1 bis 20 ganze Tage), Aktivierungsstatus
             (aktiv/deaktiviert), Zykluszeitpunkte sowie bis zu 20 optionale Varianten je Komponente mit
             eigenem Namen und Wechselintervall einschließlich Referenz auf die aktuell aktive Variante.
@@ -156,8 +156,13 @@
           zeigen im entsperrten Zustand die Namen der fälligen Komponenten in der Android-Benachrichtigung an.
           DiaCycle kennzeichnet beide Benachrichtigungsarten als privat (<code>VISIBILITY_PRIVATE</code>) und
           hinterlegt für geschützte Sperrbildschirme eine neutrale öffentliche Ersatzfassung ohne
-          Komponentennamen. Ob und in welchem Umfang Benachrichtigungsinhalte auf dem Sperrbildschirm
-          erscheinen, steuerst du über die allgemeinen Android-Systemeinstellungen deines Geräts.
+          Komponentennamen. Während einer aktiven bis zu 30-sekündigen Sammel-Alarm-Tonwiedergabe zeigt der
+          kurzlebige Wiedergabedienst (<code>GlobalAlarmPlaybackService</code>, Kanal
+          <code>diacycle_global_alarm_playback_fgs</code>) zusätzlich eine Statusmeldung („DiaCycle – Alarmton
+          aktiv“), die bereits im Standardtext keinerlei Komponentennamen enthält und ebenfalls als
+          <code>VISIBILITY_PRIVATE</code> mit neutraler öffentlicher Fassung markiert ist. Ob und in welchem
+          Umfang Benachrichtigungsinhalte auf dem Sperrbildschirm erscheinen, steuerst du über die allgemeinen
+          Android-Systemeinstellungen deines Geräts.
         </p>
 
         <h3>3.2 Speicherort, gebündelte Ressourcen, Netzwerksicherheit &amp; Backup-Ausschluss</h3>
@@ -227,14 +232,21 @@
           <div class="perm-item">
             <dt><code>android.permission.POST_NOTIFICATIONS</code> (Benachrichtigungen)</dt>
             <dd>
-              Anzeige lokaler Fälligkeitserinnerungen und Sammel-Alarme am konfigurierten Zeitpunkt (über die
-              regulären Android-Benachrichtigungs- und Alarmkanäle, ohne Eingriff in den Modus „Nicht stören“
-              und ohne <code>ACCESS_NOTIFICATION_POLICY</code>).
+              Anzeige sichtbarer lokaler Fälligkeitserinnerungen und Sammel-Alarme am konfigurierten Zeitpunkt
+              (über die regulären Android-Benachrichtigungskanäle, ohne Eingriff in den Modus „Nicht stören“
+              und ohne <code>ACCESS_NOTIFICATION_POLICY</code>). Bei eingeschaltetem Sammel-Alarm bleibt der
+              akustische Wecker-Ton über den Wecker-Audiokanal (<code>USAGE_ALARM</code>) auch dann hörbar,
+              wenn sichtbare Benachrichtigungen verweigert wurden.
             </dd>
           </div>
           <div class="perm-item">
             <dt><code>android.permission.SCHEDULE_EXACT_ALARM</code> (Exakte Alarme)</dt>
-            <dd>Pünktliche Planung lokaler Erinnerungen und Alarmwiederholungen über den Android-<code>AlarmManager</code>.</dd>
+            <dd>
+              Pünktliche Planung lokaler Erinnerungen und systemweiter Wecker-Auslösungen
+              (<code>AlarmManager.setAlarmClock</code> für Sammel-Alarme sowie exakte Auslösung für
+              Fälligkeitserinnerungen, jeweils mit automatischem Bereitschafts-Fallback bei fehlender
+              Berechtigung).
+            </dd>
           </div>
           <div class="perm-item">
             <dt><code>android.permission.RECEIVE_BOOT_COMPLETED</code> (Systemereignisse zur Neuplanung)</dt>
@@ -256,6 +268,30 @@
               Blendet fremde Nicht-System-Überlagerungsfenster aus, solange DiaCycle im Vordergrund geöffnet
               ist, um vor Tapjacking und dem Ausspähen angezeigter Gesundheitsdaten zu schützen (ohne Zugriff
               auf Daten anderer Apps oder des Geräts).
+            </dd>
+          </div>
+          <div class="perm-item">
+            <dt><code>android.permission.FOREGROUND_SERVICE</code> (Vordergrunddienst-Ausführung)</dt>
+            <dd>
+              Erlaubt die Ausführung des lokal begrenzten, nicht exportierten
+              <code>GlobalAlarmPlaybackService</code> während eines aktiv klingelnden Sammel-Alarms.
+            </dd>
+          </div>
+          <div class="perm-item">
+            <dt><code>android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> (Vordergrunddienst für Alarm-Wiedergabe)</dt>
+            <dd>
+              Spezialisierter Vordergrunddienst-Typ (<code>mediaPlayback</code>) ausschließlich für die bis zu
+              30-sekündige Wiedergabe des lokalen Alarmtons über den Wecker-Kanal im Hintergrund oder nach
+              Schließen der App über den App-Umschalter; kein dauerhafter Hintergrunddienst und keine
+              Audioaufnahme.
+            </dd>
+          </div>
+          <div class="perm-item">
+            <dt><code>android.permission.WAKE_LOCK</code> (Temporäre Prozess-Wachhaltung)</dt>
+            <dd>
+              Hält den Prozessor während einer aktiven Alarmtonwiedergabe kurzzeitig wach
+              (nicht-referenzgezählter <code>PARTIAL_WAKE_LOCK</code> mit hartem 35-Sekunden-Sicherheitslimit),
+              damit der 30-sekündige Alarmton bei ausgeschaltetem Bildschirm nicht abbricht.
             </dd>
           </div>
         </dl>
