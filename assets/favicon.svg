@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="DiaCycle Logo">
+  <!-- Concentric CGM sensor inner ring -->
+  <path
+    fill="none"
+    stroke="#127F83"
+    stroke-opacity="0.35"
+    stroke-width="2.8"
+    d="M60,30.6 A29.4,29.4 0 1,1 60,89.4 A29.4,29.4 0 1,1 60,30.6 Z" />
+  <!-- Right clockwise cycle arc & arrowhead (Brand Petrol) -->
+  <path
+    fill="none"
+    stroke="#127F83"
+    stroke-width="7.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M69.92,20.22 A41,41 0 0,1 79.09,96.28" />
+  <path
+    fill="#127F83"
+    stroke="#127F83"
+    stroke-width="3.6"
+    stroke-linejoin="round"
+    d="M72.67,98.99 L86.91,101.43 L77.76,87.34 Z" />
+  <!-- Left clockwise cycle arc & arrowhead (Turquoise) -->
+  <path
+    fill="none"
+    stroke="#4AC6BA"
+    stroke-width="7.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M50.08,99.78 A41,41 0 0,1 40.91,23.72" />
+  <path
+    fill="#4AC6BA"
+    stroke="#4AC6BA"
+    stroke-width="3.6"
+    stroke-linejoin="round"
+    d="M47.33,21.01 L33.09,18.57 L42.24,32.66 Z" />
+  <!-- Central droplet -->
+  <path
+    fill="#127F83"
+    d="M60,36.1 C63.9,42.3 70.05,51.05 73.59,56.22 A16.4,16.4 0 1,1 46.41,56.22 C49.95,51.05 56.1,42.3 60,36.1 Z" />
+  <!-- White sensor ring & turquoise core dot -->
+  <circle cx="60" cy="65.4" r="6.5" fill="#FFFFFF" />
+  <circle cx="60" cy="65.4" r="3.1" fill="#4AC6BA" />
+</svg>

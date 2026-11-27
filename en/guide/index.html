@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>How DiaCycle Works – App Guide</title>
+  <meta name="description" content="Complete functional guide to the DiaCycle Android app: custom components, optional variants, cycle start, single and joint replacements, reminders, collective alarms, history, and local data wipe.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="alternate" hreflang="de" href="../../anleitung/">
+  <link rel="alternate" hreflang="en" href="./">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../">
+        <svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <path class="logo-ring" d="M60,30.6 A29.4,29.4 0 1,1 60,89.4 A29.4,29.4 0 1,1 60,30.6 Z" />
+          <path class="logo-arc-primary" d="M69.92,20.22 A41,41 0 0,1 79.09,96.28" />
+          <path class="logo-arrow-primary" d="M72.67,98.99 L86.91,101.43 L77.76,87.34 Z" />
+          <path class="logo-arc-accent" d="M50.08,99.78 A41,41 0 0,1 40.91,23.72" />
+          <path class="logo-arrow-accent" d="M47.33,21.01 L33.09,18.57 L42.24,32.66 Z" />
+          <path class="logo-drop" d="M60,36.1 C63.9,42.3 70.05,51.05 73.59,56.22 A16.4,16.4 0 1,1 46.41,56.22 C49.95,51.05 56.1,42.3 60,36.1 Z" />
+          <circle class="logo-cutout" cx="60" cy="65.4" r="6.5" />
+          <circle class="logo-core" cx="60" cy="65.4" r="3.1" />
+        </svg>
+        <span>DiaCycle</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link" href="../">Home</a>
+          <a class="nav-link" href="./" aria-current="page">How It Works</a>
+          <a class="nav-link" href="../privacy/">Privacy Policy</a>
+          <a class="nav-link" href="../imprint/">Legal Notice</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Language selection">
+          <a class="lang-link" href="../../anleitung/" lang="de" hreflang="de">DE</a>
+          <a class="lang-link" href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="card">
+      <h1>How DiaCycle Works</h1>
+      <p class="page-meta">
+        Functional guide for <strong>DiaCycle</strong> (<code>de.diacycle.app</code>, Android 15+)
+      </p>
+      <p class="hero-lead">
+        DiaCycle helps you organize recurring consumable replacements—such as infusion sets, tubing,
+        reservoirs, or CGM sensors—entirely offline on your own device. Every replacement cycle runs
+        independently, and replacements are recorded only after explicit confirmation.
+      </p>
+
+      <nav class="toc-card" aria-labelledby="guide-toc-title">
+        <h2 id="guide-toc-title">Contents</h2>
+        <ol class="toc-list">
+          <li><a href="#overview">1. Core Principles &amp; App Structure</a></li>
+          <li><a href="#components">2. Managing Components &amp; Variants</a></li>
+          <li><a href="#cycles">3. Overview, Cycle Start &amp; Due-Date Logic</a></li>
+          <li><a href="#replacements">4. Single, Premature &amp; Joint Replacements</a></li>
+          <li><a href="#notifications">5. Reminders &amp; Collective Alarms</a></li>
+          <li><a href="#history">6. Replacement History &amp; Reverting Entries</a></li>
+          <li><a href="#settings">7. Appearance &amp; Local Data Deletion</a></li>
+        </ol>
+      </nav>
+    </section>
+
+    <section id="overview" class="card guide-section" aria-labelledby="overview-title">
+      <h2 id="overview-title">1. Core Principles &amp; App Structure</h2>
+      <div class="guide-text">
+        <p>
+          On first launch, DiaCycle displays a one-time welcome screen (“Your Components. Your Rhythm.”). After
+          tapping <strong>Start now</strong>, the app starts intentionally empty with zero pre-installed items:
+          you define only the consumables you actually use.
+        </p>
+        <p>The app is organized into four top-level tabs in the bottom navigation bar:</p>
+        <ul>
+          <li><strong>Overview:</strong> Displays all active components sorted by urgency, summary tiles for <em>Active</em>, <em>Today</em>, and <em>Overdue</em>, and quick start or replacement actions.</li>
+          <li><strong>Components:</strong> Manages active and inactive components via the <em>Active (N)</em> / <em>Inactive (N)</em> segmented toggle and the centered <strong>+</strong> button.</li>
+          <li><strong>History:</strong> Logs every confirmed or reverted replacement chronologically grouped by day.</li>
+          <li><strong>Settings:</strong> Configures reminders and alarms independently, alarm tones, app appearance, and full local data deletion.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="components" class="card guide-section" aria-labelledby="components-title">
+      <h2 id="components-title">2. Managing Components &amp; Variants</h2>
+      <div class="guide-text">
+        <p>
+          Create new components from the empty-state card on Overview or at any time using the <strong>+</strong>
+          button in the <strong>Components</strong> tab. Up to <strong>20 active components</strong> can be
+          tracked simultaneously.
+        </p>
+        <ul>
+          <li><strong>Name (1–40 characters):</strong> Custom and unique (case-insensitive); leading/trailing whitespace and invisible control characters are automatically stripped.</li>
+          <li><strong>Icon (12 local icons):</strong> Pick from a 4×3 grid of medical and technical symbols (e.g., infusion, tube, cartridge, sensor, syringe, droplet, patch, cycle, chip, tech, module, more).</li>
+          <li><strong>Replacement interval (1–20 whole days):</strong> Configured via stepper without any medical defaults or suggestions.</li>
+          <li><strong>Optional variants (0–20 per component):</strong> If you use multiple versions of the same consumable (e.g., different cannula lengths or sensor models), add up to 20 variants with individual names and intervals (1–20 days). Once at least one variant exists, variants supply the interval: a single variant is applied automatically, while 2 or more variants prompt you to choose the active variant on cycle start and each replacement.</li>
+          <li><strong>Deactivate instead of delete:</strong> Open a component to deactivate it when paused. Deactivated components stop triggering reminders or alarms while preserving their complete replacement history and can be reactivated anytime under <em>Inactive (N)</em>.</li>
+        </ul>
+      </div>
+
+      <div class="guide-screens-pair">
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/editor-create-dark.png">
+              <img
+                class="phone-shot"
+                src="../../assets/screens/editor-create-light.png"
+                width="824"
+                height="1720"
+                loading="lazy"
+                decoding="async"
+                alt="DiaCycle component editor with name field, icon selector, 1–20 day stepper, and variants section">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">Create component: custom name, icon, 1–20 day interval, and optional variants</figcaption>
+        </figure>
+
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/components-dark.png">
+              <img
+                class="phone-shot"
+                src="../../assets/screens/components-light.png"
+                width="824"
+                height="1720"
+                loading="lazy"
+                decoding="async"
+                alt="Components tab with Active and Inactive toggle, variant summaries, and centered add button">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">Components tab: switch between active and inactive items or add a new component</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="cycles" class="card guide-section" aria-labelledby="cycles-title">
+      <h2 id="cycles-title">3. Overview, Cycle Start &amp; Due-Date Logic</h2>
+      <div class="guide-split">
+        <div class="guide-text">
+          <p>
+            Newly created components start in the <strong>Not started</strong> state, allowing you to set up your
+            consumables first without triggering premature alerts. Tapping <strong>Start usage</strong> lets you
+            pick a start date and time (including backdated timestamps, never in the future) to launch the first
+            cycle.
+          </p>
+          <p>
+            Due dates are calculated by <strong>calendar days</strong>:
+            <code>Next due date = date of last replacement + interval in calendar days</code>. The Overview
+            automatically prioritizes active components in four clear states:
+          </p>
+          <ul class="status-chip-row" aria-label="The four due states in priority order">
+            <li class="status-chip status-chip--overdue">1. Overdue (day after due date onward)</li>
+            <li class="status-chip status-chip--today">2. Due today (on due date)</li>
+            <li class="status-chip status-chip--ok">3. Not due (X days remaining)</li>
+            <li class="status-chip status-chip--neutral">4. Not started</li>
+          </ul>
+          <p>
+            Each component owns an independent cycle—replacing one component never alters another component’s
+            due date. If the device clock is set earlier than a stored replacement, a warning banner informs you
+            without silently changing scheduled dates.
+          </p>
+        </div>
+
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/start-usage-dark.png">
+              <img
+                class="phone-shot"
+                src="../../assets/screens/start-usage-light.png"
+                width="824"
+                height="1720"
+                loading="lazy"
+                decoding="async"
+                alt="Start usage modal sheet with date-time picker card and variant selection">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">“Start usage” overlay: launch the first cycle with selectable date, time, and variant</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="replacements" class="card guide-section" aria-labelledby="replacements-title">
+      <h2 id="replacements-title">4. Single, Premature &amp; Joint Replacements</h2>
+      <div class="guide-text">
+        <p>
+          Displaying a reminder or alarm never marks a component as replaced on its own. Every replacement is
+          saved only after you explicitly confirm it.
+        </p>
+
+        <div class="guide-subgrid">
+          <div class="guide-mini-card">
+            <h3>Single &amp; Premature Replacements</h3>
+            <p>
+              Tap <strong>Mark as replaced</strong> or <strong>Replace early</strong> to open the replacement
+              sheet with a clickable date and time card (defaulting to <em>Now</em>, editable to any past time
+              after the previous replacement). DiaCycle classifies the entry as a <em>Planned</em>,
+              <em>Late</em>, or <em>Premature replacement</em> and previews the new due date.
+            </p>
+            <p>
+              If the timestamp precedes the planned due date, selecting a <strong>reason</strong> is mandatory:
+              <em>Accidentally removed</em>, <em>Defect / malfunction</em>, <em>Adhesion issue / detached</em>,
+              <em>Skin irritation / discomfort</em>, or <em>Other reason</em> (custom note up to 120 characters).
+            </p>
+          </div>
+
+          <div class="guide-mini-card">
+            <h3>Joint Replacement (2+ Components)</h3>
+            <p>
+              Once at least two active components exist, <strong>Joint replacement</strong> appears on the
+              Overview. Select any two or more active components (including unstarted ones) and set a shared
+              replacement timestamp.
+            </p>
+            <p>
+              Where applicable, select each component’s variant and provide a premature reason per item. On
+              confirmation, DiaCycle creates an individual history entry and recalculates each cycle separately.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-screens-pair">
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/confirm-early-dark.png">
+              <img
+                class="phone-shot"
+                src="../../assets/screens/confirm-early-light.png"
+                width="824"
+                height="1720"
+                loading="lazy"
+                decoding="async"
+                alt="Premature replacement sheet with date-time card, variant picker, and mandatory reason selection">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">Premature replacement: mandatory reason (or custom note) and updated due-date preview</figcaption>
+        </figure>
+
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/joint-change-dark.png">
+              <img
+                class="phone-shot"
+                src="../../assets/screens/joint-change-light.png"
+                width="824"
+                height="1720"
+                loading="lazy"
+                decoding="async"
+                alt="Joint replacement screen showing multi-selection of active components and shared timestamp card">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">Joint replacement: document multiple active components in a single workflow</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="notifications" class="card guide-section" aria-labelledby="notifications-title">
+      <h2 id="notifications-title">5. Reminders &amp; Collective Alarms</h2>
+      <div class="guide-split">
+        <div class="guide-text">
+          <p>
+            Under <strong>Settings → Reminders &amp; Alarms</strong>, both notification stages are controlled
+            separately with individual toggles and independent times (<code>00:00–23:59</code>):
+          </p>
+          <ul>
+            <li><strong>Reminder (default 08:00):</strong> Sends a standard Android notification on a component’s due date using your smartphone’s default notification sound. If you replace the component beforehand, the pending reminder is skipped automatically.</li>
+            <li><strong>Collective Alarm (default 20:00):</strong> Checks from the configured alarm time onward whether any active components are due today or overdue. If items remain open, DiaCycle fires a high-priority collective alarm on Android’s alarm audio channel and repeats it every <strong>5 to 60 minutes</strong> (default: 15 minutes)—even across midnight—until all due items are confirmed replaced or deactivated.</li>
+            <li><strong>Ending an alarm cycle:</strong> Swiping away the notification does not cancel repeats; only confirming replacements (or deactivating due components) ends the cycle.</li>
+            <li><strong>Audible alarm tones &amp; vibration:</strong> Choose between two bundled presets (<em>Safety Alarm</em> and <em>Classic Wake</em>) or pick your own system ringtone via <em>Custom alarm tone</em>—all options support a direct 10-second preview—plus optional vibration. Safety alarms intentionally omit a silent option and do not override Android’s Do Not Disturb mode.</li>
+            <li><strong>Reboot &amp; time-zone resilience:</strong> After device reboots, app updates, time-zone or clock changes, or exact-alarm permission updates, DiaCycle reschedules pending alerts automatically. If notification or exact-alarm permission is missing, a banner links directly to system settings.</li>
+          </ul>
+        </div>
+
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/alarm-dark.png">
+              <img
+                class="phone-shot"
+                src="../../assets/screens/alarm-light.png"
+                width="824"
+                height="1720"
+                loading="lazy"
+                decoding="async"
+                alt="Alarm settings screen with active toggle, time picker, 5–60 minute repeat slider, and alarm tone selector">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">Alarm settings: independent time, 5–60 min. repeat slider, and tone configuration</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="history" class="card guide-section" aria-labelledby="history-title">
+      <h2 id="history-title">6. Replacement History &amp; Reverting Entries</h2>
+      <div class="guide-split">
+        <div class="guide-text">
+          <p>
+            The <strong>History</strong> tab lists all confirmed replacements chronologically grouped by date.
+            Filter chips at the top let you switch between <em>All components</em> and individual components.
+          </p>
+          <p>
+            Each entry records the actual replacement timestamp, recording timestamp, selected variant, active
+            interval snapshot, classification (<em>Regular</em> or <em>Premature</em>), and any premature
+            reason.
+          </p>
+          <p>
+            Tap any entry to inspect its <strong>Replacement details</strong> and—without any time limit—<strong>revert</strong>
+            a mistaken entry:
+          </p>
+          <ul>
+            <li>After confirmation, the entry remains transparently marked as <em>Reverted</em> along with the correction timestamp.</li>
+            <li>DiaCycle immediately recalculates the latest valid replacement, next due date, due status, and pending reminders or alarms.</li>
+            <li>Reverting the sole cycle-start entry cleanly returns the component to <em>Not started</em>.</li>
+          </ul>
+        </div>
+
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/history-dark.png">
+              <img
+                class="phone-shot"
+                src="../../assets/screens/history-light.png"
+                width="824"
+                height="1720"
+                loading="lazy"
+                decoding="async"
+                alt="Replacement history timeline with component filter chips, variant snapshots, and reverted entry">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">History tab: chronological daily timeline with component filter and audit trail</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="settings" class="card guide-section" aria-labelledby="settings-title">
+      <h2 id="settings-title">7. Appearance &amp; Local Data Deletion</h2>
+      <div class="guide-split">
+        <div class="guide-text">
+          <p>
+            Under <strong>Settings → App</strong>, you can customize the interface and manage local storage:
+          </p>
+          <ul>
+            <li>
+              <strong>Appearance:</strong> Choose <em>System</em>, <em>Light</em>, or <em>Dark</em> mode and pick one of six WCAG-contrast-checked accent colors:
+              <ul class="accent-swatch-row" aria-label="Available accent colors">
+                <li class="accent-swatch"><span class="accent-dot accent-dot--petrol" aria-hidden="true"></span>Petrol (Default)</li>
+                <li class="accent-swatch"><span class="accent-dot accent-dot--blue" aria-hidden="true"></span>Blue</li>
+                <li class="accent-swatch"><span class="accent-dot accent-dot--purple" aria-hidden="true"></span>Purple</li>
+                <li class="accent-swatch"><span class="accent-dot accent-dot--green" aria-hidden="true"></span>Green</li>
+                <li class="accent-swatch"><span class="accent-dot accent-dot--orange" aria-hidden="true"></span>Orange</li>
+                <li class="accent-swatch"><span class="accent-dot accent-dot--coral" aria-hidden="true"></span>Coral</li>
+              </ul>
+            </li>
+            <li><strong>About DiaCycle:</strong> Displays the installed app version, offline privacy summary, and non-medical-device notice.</li>
+            <li><strong>Delete all local data:</strong> After explicit confirmation, stops any active tone preview, cancels all scheduled reminders/alarms and active notifications, wipes all local database tables including storage compaction, and resets the app to the welcome screen.</li>
+          </ul>
+        </div>
+
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/appearance-dark.png">
+              <img
+                class="phone-shot"
+                src="../../assets/screens/appearance-light.png"
+                width="824"
+                height="1720"
+                loading="lazy"
+                decoding="async"
+                alt="Appearance settings screen with Light, Dark, and System cards plus six accent color swatches">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">Appearance screen: Light, Dark, or System mode and six accent colors</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="callout callout--info section-block" role="note" aria-labelledby="guide-medical-title">
+      <h2 id="guide-medical-title">Intended Use Notice (Non-Medical Tool)</h2>
+      <p>
+        DiaCycle is solely a personal utility for organizing and documenting self-defined consumable replacement
+        schedules. It provides no medical advice and does not replace consultation with healthcare professionals
+        or medical device manufacturer instructions. For full details on local data handling, please read our
+        <a href="../privacy/">Privacy Policy</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>DiaCycle · Android App (<code>de.diacycle.app</code>)</p>
+      <nav aria-label="Legal and documentation links">
+        <ul class="footer-links">
+          <li><a href="./" aria-current="page">How It Works</a></li>
+          <li><a href="../privacy/">Privacy Policy</a></li>
+          <li><a href="../imprint/">Legal Notice</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>DiaCycle – Your Components. Your Rhythm.</title>
+  <meta name="description" content="DiaCycle is a fully local, offline Android app for organizing replacement cycles of insulin pump and CGM consumables – no account, no tracking, no cloud backup.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="alternate" hreflang="de" href="../">
+  <link rel="alternate" hreflang="en" href="./">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./">
+        <svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <path class="logo-ring" d="M60,30.6 A29.4,29.4 0 1,1 60,89.4 A29.4,29.4 0 1,1 60,30.6 Z" />
+          <path class="logo-arc-primary" d="M69.92,20.22 A41,41 0 0,1 79.09,96.28" />
+          <path class="logo-arrow-primary" d="M72.67,98.99 L86.91,101.43 L77.76,87.34 Z" />
+          <path class="logo-arc-accent" d="M50.08,99.78 A41,41 0 0,1 40.91,23.72" />
+          <path class="logo-arrow-accent" d="M47.33,21.01 L33.09,18.57 L42.24,32.66 Z" />
+          <path class="logo-drop" d="M60,36.1 C63.9,42.3 70.05,51.05 73.59,56.22 A16.4,16.4 0 1,1 46.41,56.22 C49.95,51.05 56.1,42.3 60,36.1 Z" />
+          <circle class="logo-cutout" cx="60" cy="65.4" r="6.5" />
+          <circle class="logo-core" cx="60" cy="65.4" r="3.1" />
+        </svg>
+        <span>DiaCycle</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link" href="./" aria-current="page">Home</a>
+          <a class="nav-link" href="./guide/">How It Works</a>
+          <a class="nav-link" href="./privacy/">Privacy Policy</a>
+          <a class="nav-link" href="./imprint/">Legal Notice</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Language selection">
+          <a class="lang-link" href="../" lang="de" hreflang="de">DE</a>
+          <a class="lang-link" href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="card hero-layout" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="hero-header-row">
+          <div class="hero-emblem-wrap" aria-hidden="true">
+            <svg class="hero-emblem" viewBox="0 0 120 120" focusable="false">
+              <path class="logo-ring" d="M60,30.6 A29.4,29.4 0 1,1 60,89.4 A29.4,29.4 0 1,1 60,30.6 Z" />
+              <path class="logo-arc-primary" d="M69.92,20.22 A41,41 0 0,1 79.09,96.28" />
+              <path class="logo-arrow-primary" d="M72.67,98.99 L86.91,101.43 L77.76,87.34 Z" />
+              <path class="logo-arc-accent" d="M50.08,99.78 A41,41 0 0,1 40.91,23.72" />
+              <path class="logo-arrow-accent" d="M47.33,21.01 L33.09,18.57 L42.24,32.66 Z" />
+              <path class="logo-drop" d="M60,36.1 C63.9,42.3 70.05,51.05 73.59,56.22 A16.4,16.4 0 1,1 46.41,56.22 C49.95,51.05 56.1,42.3 60,36.1 Z" />
+              <circle class="logo-cutout" cx="60" cy="65.4" r="6.5" />
+              <circle class="logo-core" cx="60" cy="65.4" r="3.1" />
+            </svg>
+          </div>
+          <div>
+            <h1 id="hero-title">DiaCycle</h1>
+            <p class="hero-tagline">Your Components. Your Rhythm.</p>
+          </div>
+        </div>
+        <p class="hero-lead">
+          DiaCycle is an Android app (Android 15+) designed to help people with diabetes, parents, and
+          caregivers plan replacement intervals for insulin pump and CGM consumables, receive reliable
+          reminders, and keep an auditable log – 100% locally on your device without a user account.
+        </p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="./guide/">How the App Works</a>
+          <a class="btn btn-secondary" href="./privacy/">Privacy Policy</a>
+        </div>
+        <ul class="badge-strip" aria-label="Core privacy guarantees">
+          <li class="status-badge">100% Local &amp; Offline</li>
+          <li class="status-badge">No Internet Permission</li>
+          <li class="status-badge">No Cloud Backup</li>
+          <li class="status-badge">No Tracking &amp; No Ads</li>
+        </ul>
+      </div>
+
+      <div class="hero-media">
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/dashboard-dark.png">
+              <img
+                class="phone-shot"
+                src="../assets/screens/dashboard-light.png"
+                width="824"
+                height="1720"
+                alt="DiaCycle overview showing active components, due-date summary tiles, and quick replacement actions">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">Overview: all active cycles, remaining days, and quick actions at a glance</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section-block" aria-labelledby="how-title">
+      <h2 id="how-title">How DiaCycle Works in 4 Steps</h2>
+      <p class="section-intro">
+        DiaCycle starts intentionally empty, never imposes medical defaults, and lets you configure every
+        replacement rhythm yourself.
+      </p>
+
+      <div class="steps-grid">
+        <article class="card step-card">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>Create Components &amp; Variants</h3>
+            <p>
+              Add up to 20 active components with custom names, 12 local icons, and intervals from 1 to 20
+              whole calendar days—plus optional variants with individual cycle lengths.
+            </p>
+          </div>
+        </article>
+
+        <article class="card step-card">
+          <span class="step-number" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>Start Usage &amp; Track Due Dates</h3>
+            <p>
+              Start the first cycle via the overlay (including backdated timestamps). The Overview sorts
+              overdue and due-today items to the top with clear status chips.
+            </p>
+          </div>
+        </article>
+
+        <article class="card step-card">
+          <span class="step-number" aria-hidden="true">3</span>
+          <div class="step-body">
+            <h3>Receive Reminders &amp; Collective Alarms</h3>
+            <p>
+              Configure daily due-date reminders and repeating collective alarms independently with separate
+              schedules, audible safety alarm presets, or your own device ringtone.
+            </p>
+          </div>
+        </article>
+
+        <article class="card step-card">
+          <span class="step-number" aria-hidden="true">4</span>
+          <div class="step-body">
+            <h3>Confirm Replacements &amp; Manage History</h3>
+            <p>
+              Log planned, late, or premature replacements individually or together. Every entry stays visible
+              in the history timeline and can be reverted at any time.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-actions">
+        <a class="btn btn-secondary" href="./guide/">Read Full App Guide</a>
+      </div>
+    </section>
+
+    <section id="features" class="section-block" aria-labelledby="features-title">
+      <h2 id="features-title">Key Capabilities</h2>
+      <p class="section-intro">
+        Every component, variant, schedule, and tone is configured directly on your device and stored locally
+        in a private database.
+      </p>
+
+      <div class="feature-grid">
+        <article class="card feature-card">
+          <div class="feature-icon-wrap" aria-hidden="true">
+            <svg class="feature-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+              <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+              <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Custom Components &amp; Variants</h3>
+            <p>
+              Choose from 12 icons, define intervals of 1 to 20 whole days, and add up to 20 optional
+              variants per component—for example, different infusion set or sensor types.
+            </p>
+          </div>
+        </article>
+
+        <article class="card feature-card">
+          <div class="feature-icon-wrap" aria-hidden="true">
+            <svg class="feature-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+              <path d="M21 3v5h-5" />
+              <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+              <path d="M3 21v-5h5" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Single, Early &amp; Joint Replacements</h3>
+            <p>
+              Confirm single replacements via modal sheet or replace multiple active components together in
+              one step—with mandatory reason selection when replacing ahead of schedule.
+            </p>
+          </div>
+        </article>
+
+        <article class="card feature-card">
+          <div class="feature-icon-wrap" aria-hidden="true">
+            <svg class="feature-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9Z" />
+              <path d="M10.3 21a2 2 0 0 0 3.4 0" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Separate Reminders &amp; Collective Alarms</h3>
+            <p>
+              Configure reminder and alarm times independently (00:00–23:59), set repeat intervals (5–60
+              min.), preview two built-in alarm tones or pick your own—resilient across reboots and time-zone changes.
+            </p>
+          </div>
+        </article>
+
+        <article class="card feature-card">
+          <div class="feature-icon-wrap" aria-hidden="true">
+            <svg class="feature-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3.5V8h4.5" />
+              <path d="M12 7.5V12l3 2" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Auditable Replacement History</h3>
+            <p>
+              Browse replacements in a daily timeline with component filters plus variant and interval
+              snapshots, and revert mistakes at any time with automatic cycle recalculation.
+            </p>
+          </div>
+        </article>
+
+        <article class="card feature-card">
+          <div class="feature-icon-wrap" aria-hidden="true">
+            <svg class="feature-icon" viewBox="0 0 24 24" focusable="false">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Appearance &amp; Accessibility</h3>
+            <p>
+              Switch between Light, Dark, or System mode and six contrast-checked accent colors, rendered with
+              locally bundled Roboto typography without network font requests.
+            </p>
+          </div>
+        </article>
+
+        <article class="card feature-card">
+          <div class="feature-icon-wrap" aria-hidden="true">
+            <svg class="feature-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>100% Local Data Control</h3>
+            <p>
+              No internet permission, no cloud backup, and no tracking. Use “Delete all local data” in
+              Settings at any time to permanently erase all entries and stop scheduled alerts.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="callout callout--info section-block" role="note" aria-labelledby="medical-note-title">
+      <h2 id="medical-note-title">Intended Use Notice (Non-Medical Tool)</h2>
+      <p>
+        DiaCycle is strictly an organizational utility for user-defined replacement schedules. It provides no
+        medical advice, diagnosis, or treatment recommendations and does not replace guidance from your
+        healthcare team or medical device manufacturers.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>DiaCycle · Android App (<code>de.diacycle.app</code>)</p>
+      <nav aria-label="Legal and documentation links">
+        <ul class="footer-links">
+          <li><a href="./guide/">How It Works</a></li>
+          <li><a href="./privacy/">Privacy Policy</a></li>
+          <li><a href="./imprint/">Legal Notice</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
