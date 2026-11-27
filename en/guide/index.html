@@ -277,8 +277,8 @@
           <ul>
             <li><strong>Reminder (default 08:00):</strong> Sends a standard Android notification on a component’s due date using your smartphone’s default notification sound. If you replace the component beforehand, the pending reminder is skipped automatically.</li>
             <li><strong>Collective Alarm (default 20:00):</strong> Checks from the configured alarm time onward whether any active components are due today or overdue. If items remain open, DiaCycle fires a high-priority collective alarm on Android’s alarm audio channel and repeats it every <strong>5 to 60 minutes</strong> (default: 15 minutes)—even across midnight—until all due items are confirmed replaced or deactivated.</li>
-            <li><strong>Ending an alarm cycle:</strong> Swiping away the notification does not cancel repeats; only confirming replacements (or deactivating due components) ends the cycle.</li>
-            <li><strong>Audible alarm tones &amp; vibration:</strong> Choose between two bundled presets (<em>Safety Alarm</em> and <em>Classic Wake</em>) or pick your own system ringtone via <em>Custom alarm tone</em>—all options support a direct 10-second preview—plus optional vibration. Safety alarms intentionally omit a silent option and do not override Android’s Do Not Disturb mode.</li>
+            <li><strong>Silencing &amp; ending an alarm cycle:</strong> Tapping the <em>“Stop sound”</em> notification action (as well as opening or swiping away the notification) immediately stops active 30-second sound playback; however, the 5–60 minute repeat cycle continues until all due components are confirmed replaced or deactivated.</li>
+            <li><strong>Audible alarm tones &amp; vibration:</strong> Under <em>Alarm → Alarm tone</em>, choose between three bundled presets—<em>Critical Safety Alarm</em> (default: loops for up to 30 seconds on Android’s alarm audio stream while temporarily raising alarm volume to 100 % and restoring the prior level afterward), <em>Safety Alarm</em>, and <em>Classic Wake</em>—or pick your own system ringtone via <em>Custom alarm tone</em> (all options support a direct 10-second preview), plus optional vibration. Safety alarms intentionally omit a silent option and do not override Android’s Do Not Disturb mode.</li>
             <li><strong>Reboot &amp; time-zone resilience:</strong> After device reboots, app updates, time-zone or clock changes, or exact-alarm permission updates, DiaCycle reschedules pending alerts automatically. If notification or exact-alarm permission is missing, a banner links directly to system settings.</li>
           </ul>
         </div>
@@ -365,7 +365,7 @@
               </ul>
             </li>
             <li><strong>About DiaCycle:</strong> Displays the installed app version, offline privacy summary, and non-medical-device notice.</li>
-            <li><strong>Delete all local data:</strong> After explicit confirmation, stops any active tone preview, cancels all scheduled reminders/alarms and active notifications, wipes all local database tables including storage compaction, and resets the app to the welcome screen.</li>
+            <li><strong>Delete all local data:</strong> After explicit confirmation, immediately stops any active tone preview or ongoing alarm playback, cancels all scheduled reminders/alarms, removes active notifications and app notification channels, wipes all local database tables including storage compaction, and resets the app to the welcome screen.</li>
           </ul>
         </div>
 
@@ -393,7 +393,7 @@
       <p>
         DiaCycle is solely a personal utility for organizing and documenting self-defined consumable replacement
         schedules. It provides no medical advice and does not replace consultation with healthcare professionals
-        or medical device manufacturer instructions. For full details on local data handling, please read our
+        or medical device manufacturer instructions. For full details on local data handling, please read the
         <a href="../privacy/">Privacy Policy</a>.
       </p>
     </section>

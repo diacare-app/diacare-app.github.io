@@ -15,17 +15,15 @@ Statische, zweisprachige Webseite (Deutsch & Englisch) für die Android-App **Di
 | Privacy Policy | Englisch | `en/privacy/index.html` | `/en/privacy/` |
 | Legal Notice | Englisch | `en/imprint/index.html` | `/en/imprint/` |
 
-## 2. Pflichtschritt vor Veröffentlichung: Platzhalter ersetzen
+## 2. Rechtliche Pflichtangaben & Aktualitätsprüfung
 
-Alle Pflichtangaben nach Art. 13 DSGVO und § 5 DDG (Name, Anschrift, Kontakt-E-Mail und Stand-Datum) sind mit `<span class="todo-placeholder">...</span>` markiert.
+Die Anbieterkennzeichnung gemäß § 5 DDG und die Angaben zum Verantwortlichen nach Art. 13 DSGVO sind in allen deutschen und englischen Rechtstexten (`impressum/index.html`, `en/imprint/index.html`, `datenschutz/index.html`, `en/privacy/index.html`) gepflegt.
 
-Alle offenen Platzhalter lassen sich mit folgendem Befehl auflisten:
+Vor einem Release lässt sich mit folgendem Befehl prüfen, ob alle HTML- und CSS-Dateien frei von offenen Markierungen sind:
 
 ```bash
-grep -rn "todo-placeholder" site/
+rg -n "placeholder|example\.com" site/ --glob "*.html" --glob "*.css"
 ```
-
-Ersetze vor dem Go-Live jeden Treffer durch deine realen Angaben und entferne dabei das `<span class="todo-placeholder">...</span>`-Wrapper-Tag. Sofern kein redaktionell-journalistisches Angebot vorliegt, kann der Abschnitt zu § 18 Abs. 2 MStV im Impressum (`impressum/index.html` bzw. `en/imprint/index.html`) entweder ausgefüllt oder entfernt werden.
 
 ## 3. Lokale Vorschau prüfen
 

@@ -50,7 +50,7 @@
       <h1>Datenschutzerklärung</h1>
       <p class="page-meta">
         Für die Android-App <strong>DiaCycle</strong> (<code>de.diacycle.app</code>) und diese Informationswebseite ·
-        Stand: <span class="todo-placeholder">[BITTE PRÜFEN: 26. November 2026]</span>
+        Stand: 27. November 2026
       </p>
 
       <aside class="callout callout--ok" aria-labelledby="summary-title">
@@ -85,10 +85,10 @@
           Bereitstellung der App „DiaCycle“ und dieser Webseite ist:
         </p>
         <address class="address-box">
-          <span class="todo-placeholder">[BITTE EINTRAGEN: Vor- und Nachname / Bezeichnung]</span><br>
-          <span class="todo-placeholder">[BITTE EINTRAGEN: Straße und Hausnummer]</span><br>
-          <span class="todo-placeholder">[BITTE EINTRAGEN: PLZ und Ort, Land]</span><br>
-          E-Mail: <span class="todo-placeholder">[BITTE EINTRAGEN: kontakt@ihre-domain.de]</span>
+          Sven Klaholz<br>
+          Fehmarnstr. 8<br>
+          22047 Hamburg, Deutschland<br>
+          E-Mail: <a href="mailto:codentra.software@gmail.com">codentra.software@gmail.com</a>
         </address>
       </section>
 
@@ -153,9 +153,11 @@
         </p>
         <p>
           <strong>Hinweis zur Anzeige von Benachrichtigungen:</strong> Lokale Erinnerungen und Sammel-Alarme
-          zeigen die Namen der fälligen Komponenten in der Android-Benachrichtigung an. Ob
-          Benachrichtigungsinhalte auf dem Sperrbildschirm angezeigt oder ausgeblendet werden, steuerst du
-          über die allgemeinen Android-Systemeinstellungen deines Geräts.
+          zeigen im entsperrten Zustand die Namen der fälligen Komponenten in der Android-Benachrichtigung an.
+          DiaCycle kennzeichnet beide Benachrichtigungsarten als privat (<code>VISIBILITY_PRIVATE</code>) und
+          hinterlegt für geschützte Sperrbildschirme eine neutrale öffentliche Ersatzfassung ohne
+          Komponentennamen. Ob und in welchem Umfang Benachrichtigungsinhalte auf dem Sperrbildschirm
+          erscheinen, steuerst du über die allgemeinen Android-Systemeinstellungen deines Geräts.
         </p>
 
         <h3>3.2 Speicherort, gebündelte Ressourcen, Netzwerksicherheit &amp; Backup-Ausschluss</h3>
@@ -179,6 +181,13 @@
             Einstellungen und Dateien) sind automatische Google-Cloud-Backups und die automatische Übertragung
             auf andere Geräte deaktiviert.
           </li>
+          <li>
+            <strong>Schutz vor App-Vorschauen &amp; Überlagerungen:</strong> DiaCycle deaktiviert automatische
+            Vorschaubilder im Android-App-Umschalter (<code>setRecentsScreenshotEnabled(false)</code>) und
+            blendet bei geöffneter App fremde Nicht-System-Überlagerungsfenster sowie verdeckte Berührungen aus
+            (<code>setHideOverlayWindows(true)</code>, <code>filterTouchesWhenObscured</code>), um angezeigte
+            Gesundheitsdaten vor unbefugtem Mitlesen und Tapjacking zu schützen.
+          </li>
         </ul>
 
         <h3>3.3 Speicherdauer und Löschung durch dich</h3>
@@ -190,8 +199,10 @@
         <ul>
           <li>
             <strong>Direkt in der App:</strong> Über <em>Einstellungen → App → Alle lokalen Daten löschen</em>
-            werden nach deiner ausdrücklichen Bestätigung aktive Tonvorschauen, geplante Erinnerungen und Alarme
-            sowie aktive Benachrichtigungen beendet, alle Datenbanktabellen geleert und freigegebene
+            werden nach deiner ausdrücklichen Bestätigung aktive Tonvorschauen sowie eine laufende
+            Alarmtonwiedergabe sofort gestoppt, geplante Erinnerungen und Alarme abgebrochen, aktive
+            Benachrichtigungen einschließlich sämtlicher App-eigenen Benachrichtigungskanäle
+            (<code>diacycle_*</code>) gelöscht, alle Datenbanktabellen geleert und freigegebene
             Datenbankbereiche technisch bereinigt (<code>PRAGMA wal_checkpoint(TRUNCATE)</code> und
             <code>VACUUM</code>); anschließend kehrt die App zur Willkommensansicht zurück.
           </li>
@@ -239,6 +250,14 @@
             <dt><code>android.permission.VIBRATE</code> (Vibration)</dt>
             <dd>Optionale haptische Unterstützung bei ausgelösten Sammel-Alarmen.</dd>
           </div>
+          <div class="perm-item">
+            <dt><code>android.permission.HIDE_OVERLAY_WINDOWS</code> (Schutz vor fremden Überlagerungen)</dt>
+            <dd>
+              Blendet fremde Nicht-System-Überlagerungsfenster aus, solange DiaCycle im Vordergrund geöffnet
+              ist, um vor Tapjacking und dem Ausspähen angezeigter Gesundheitsdaten zu schützen (ohne Zugriff
+              auf Daten anderer Apps oder des Geräts).
+            </dd>
+          </div>
         </dl>
         <p>
           <strong>Eigene Alarmtöne ohne Medienberechtigung:</strong> Wenn du unter <em>Alarmton</em> einen
@@ -254,8 +273,8 @@
         <p>
           Wenn du DiaCycle über den Google Play Store herunterlädst oder aktualisierst, verarbeitet die
           <strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irland, eigene
-          Nutzungs-, Geräte- und Transaktionsdaten in eigener datenschutzrechtlicher Verantwortlichkeit. Wir
-          haben keinen Einfluss auf die Datenerhebung durch Google. Weitere Informationen findest du in der
+          Nutzungs-, Geräte- und Transaktionsdaten in eigener datenschutzrechtlicher Verantwortlichkeit. Ich
+          habe keinen Einfluss auf die Datenerhebung durch Google. Weitere Informationen findest du in der
           <a href="https://policies.google.com/privacy" rel="external noopener">Datenschutzerklärung von Google</a>.
         </p>
       </section>
@@ -299,10 +318,10 @@
       <section id="contact">
         <h2>7. Kontaktaufnahme per E-Mail</h2>
         <p>
-          Wenn du uns über die im Abschnitt „Verantwortlicher“ genannte E-Mail-Adresse kontaktierst, verarbeiten
-          wir deine E-Mail-Adresse sowie die von dir übermittelten Inhalte ausschließlich zur Bearbeitung deines
-          Anliegens (Art. 6 Abs. 1 lit. b oder lit. f DSGVO). Deine Anfrage wird gelöscht, sobald sie abschließend
-          bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+          Wenn du mich über die im Abschnitt „Verantwortlicher“ genannte E-Mail-Adresse kontaktierst,
+          verarbeite ich deine E-Mail-Adresse sowie die von dir übermittelten Inhalte ausschließlich zur
+          Bearbeitung deines Anliegens (Art. 6 Abs. 1 lit. b oder lit. f DSGVO). Deine Anfrage wird gelöscht,
+          sobald sie abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
         </p>
         <p>
           <strong>Sicherheitshinweis:</strong> Bitte übermittle über unverschlüsselte E-Mail möglichst keine
@@ -323,8 +342,8 @@
           <li><strong>Beschwerderecht</strong> bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO)</li>
         </ul>
         <p>
-          Da sämtliche App-Daten ausschließlich lokal auf deinem Endgerät liegen und wir keinen Zugriff auf sie
-          haben, kannst du Auskunft, Berichtigung und Löschung bezüglich der App-Daten direkt selbst in DiaCycle
+          Da sämtliche App-Daten ausschließlich lokal auf deinem Endgerät liegen und ich keinen Zugriff auf sie
+          habe, kannst du Auskunft, Berichtigung und Löschung bezüglich der App-Daten direkt selbst in DiaCycle
           (inklusive <em>Einstellungen → App → Alle lokalen Daten löschen</em>) bzw. über die
           Android-Systemeinstellungen vornehmen. Für Anfragen zur E-Mail-Kommunikation oder zu dieser Webseite
           wende dich bitte an den oben genannten Verantwortlichen.
@@ -334,7 +353,7 @@
       <section id="changes">
         <h2>9. Stand und Änderungen dieser Datenschutzerklärung</h2>
         <p>
-          Wir behalten uns vor, diese Datenschutzerklärung anzupassen, wenn sich der Funktionsumfang von DiaCycle
+          Ich behalte mir vor, diese Datenschutzerklärung anzupassen, wenn sich der Funktionsumfang von DiaCycle
           oder rechtliche Rahmenbedingungen ändern. Es gilt jeweils die hier veröffentlichte aktuelle Fassung.
         </p>
       </section>

@@ -50,14 +50,14 @@
       <h1>Privacy Policy</h1>
       <p class="page-meta">
         For the Android app <strong>DiaCycle</strong> (<code>de.diacycle.app</code>) and this informational website ·
-        Last updated: <span class="todo-placeholder">[TODO: Verify date, e.g. November 26, 2026]</span>
+        Last updated: November 27, 2026
       </p>
 
       <aside class="callout callout--ok" aria-labelledby="summary-title">
         <h2 id="summary-title">Privacy at a Glance</h2>
         <ul>
           <li><strong>Offline-Only App:</strong> All data entered in DiaCycle are stored exclusively locally on your Android device.</li>
-          <li><strong>No Network Transmission:</strong> The app does not request the Android <code>INTERNET</code> permission and sends zero data to our servers or third parties.</li>
+          <li><strong>No Network Transmission:</strong> The app does not request the Android <code>INTERNET</code> permission and sends zero data to external servers or third parties.</li>
           <li><strong>No Cloud Backup:</strong> Automatic Android cloud backups and device-to-device data extraction are technically disabled.</li>
           <li><strong>No Tracking &amp; No Ads:</strong> Neither the app nor this website uses analytics, advertising, or crash-reporting SDKs.</li>
         </ul>
@@ -72,7 +72,7 @@
           <li><a href="#permissions">Android Permissions</a></li>
           <li><a href="#play-store">Google Play Store</a></li>
           <li><a href="#website-hosting">Website &amp; GitHub Pages</a></li>
-          <li><a href="#contact">Contacting Us via Email</a></li>
+          <li><a href="#contact">Contact via Email</a></li>
           <li><a href="#rights">Your GDPR Rights</a></li>
           <li><a href="#changes">Updates to This Policy</a></li>
         </ol>
@@ -85,10 +85,10 @@
           for the DiaCycle app and this website is:
         </p>
         <address class="address-box">
-          <span class="todo-placeholder">[TODO: Full Name / Organization Name]</span><br>
-          <span class="todo-placeholder">[TODO: Street and House Number]</span><br>
-          <span class="todo-placeholder">[TODO: Postal Code, City, Country]</span><br>
-          Email: <span class="todo-placeholder">[TODO: contact@your-domain.com]</span>
+          Sven Klaholz<br>
+          Fehmarnstr. 8<br>
+          22047 Hamburg, Germany<br>
+          Email: <a href="mailto:codentra.software@gmail.com">codentra.software@gmail.com</a>
         </address>
       </section>
 
@@ -148,9 +148,12 @@
           to any data stored inside the app.
         </p>
         <p>
-          <strong>Note on Notification Visibility:</strong> Local due-date reminders and collective alarms
-          display the names of due components in Android notifications. Whether notification details appear on
-          your lock screen is governed by your Android system notification settings.
+          <strong>Note on Notification Visibility:</strong> When your device is unlocked, local due-date
+          reminders and collective alarms display the names of due components in Android notifications.
+          DiaCycle marks both notification types as private (<code>VISIBILITY_PRIVATE</code>) and provides a
+          neutral public fallback text without component names for protected lock screens. Whether and to what
+          extent notification content appears on your lock screen is governed by your Android system
+          notification settings.
         </p>
 
         <h3>3.2 Storage Location, Bundled Assets, Network Safeguards &amp; Backup Exclusion</h3>
@@ -171,6 +174,13 @@
             covering databases, shared preferences, and files) prevent automatic Google cloud backups and
             automated device-to-device transfers.
           </li>
+          <li>
+            <strong>App-Switcher &amp; Overlay Protection:</strong> DiaCycle disables automatic previews in the
+            Android recent-apps switcher (<code>setRecentsScreenshotEnabled(false)</code>) and hides
+            non-system overlay windows as well as obscured touches while the app is open
+            (<code>setHideOverlayWindows(true)</code>, <code>filterTouchesWhenObscured</code>) to protect
+            displayed health data against unauthorized viewing and tapjacking.
+          </li>
         </ul>
 
         <h3>3.3 Retention &amp; Deletion by You</h3>
@@ -181,10 +191,12 @@
         </p>
         <ul>
           <li>
-            <strong>Inside DiaCycle:</strong> Using <em>Settings → App → Delete all local data</em> stops any
-            active tone preview, cancels scheduled reminders/alarms and active notifications, clears all
-            database tables, and reclaims unused database pages (<code>PRAGMA wal_checkpoint(TRUNCATE)</code>
-            and <code>VACUUM</code>) after your explicit confirmation, returning the app to the welcome screen.
+            <strong>Inside DiaCycle:</strong> Using <em>Settings → App → Delete all local data</em> immediately
+            stops any active tone preview as well as ongoing alarm playback, cancels scheduled reminders and
+            alarms, removes active notifications including all app-created notification channels
+            (<code>diacycle_*</code>), clears all database tables, and reclaims unused database pages
+            (<code>PRAGMA wal_checkpoint(TRUNCATE)</code> and <code>VACUUM</code>) after your explicit
+            confirmation, returning the app to the welcome screen.
           </li>
           <li>
             <strong>Via Android System Settings:</strong> Go to <em>Apps → DiaCycle → Storage &amp; cache →
@@ -229,6 +241,14 @@
             <dt><code>android.permission.VIBRATE</code></dt>
             <dd>Provides optional haptic vibration when a collective replacement alarm fires.</dd>
           </div>
+          <div class="perm-item">
+            <dt><code>android.permission.HIDE_OVERLAY_WINDOWS</code></dt>
+            <dd>
+              Hides non-system overlay windows while DiaCycle is open in the foreground to protect displayed
+              health data against tapjacking and screen snooping (without accessing data of other apps or the
+              device).
+            </dd>
+          </div>
         </dl>
         <p>
           <strong>Custom Alarm Tones Without Media Permissions:</strong> Choosing a custom device alarm tone
@@ -243,7 +263,7 @@
         <p>
           When you download or update DiaCycle through the Google Play Store, <strong>Google Ireland Limited</strong>,
           Gordon House, Barrow Street, Dublin 4, Ireland, processes usage, device, and transaction data as an
-          independent controller. We have no control over Google's data collection. Further details are available
+          independent controller. I have no control over Google's data collection. Further details are available
           in the <a href="https://policies.google.com/privacy" rel="external noopener">Google Privacy Policy</a>.
         </p>
       </section>
@@ -284,9 +304,9 @@
       </section>
 
       <section id="contact">
-        <h2>7. Contacting Us via Email</h2>
+        <h2>7. Contact via Email</h2>
         <p>
-          If you contact us using the email address listed in Section 1, we process your email address and message
+          If you contact me using the email address listed in Section 1, I process your email address and message
           solely to respond to your inquiry (Art. 6(1)(b) or Art. 6(1)(f) GDPR). Inquiries are deleted once
           resolved, unless statutory retention obligations apply.
         </p>
@@ -298,7 +318,7 @@
 
       <section id="rights">
         <h2>8. Your Data Protection Rights (GDPR)</h2>
-        <p>Under the GDPR, you have the following rights with respect to personal data processed by us:</p>
+        <p>Under the GDPR, you have the following rights with respect to personal data processed by me:</p>
         <ul>
           <li><strong>Right of access</strong> (Art. 15 GDPR)</li>
           <li><strong>Right to rectification</strong> (Art. 16 GDPR)</li>
@@ -319,7 +339,7 @@
       <section id="changes">
         <h2>9. Effective Date &amp; Updates</h2>
         <p>
-          We may update this Privacy Policy if the functionality of DiaCycle or applicable legal requirements
+          I may update this Privacy Policy if the functionality of DiaCycle or applicable legal requirements
           change. The current version published on this page applies.
         </p>
       </section>

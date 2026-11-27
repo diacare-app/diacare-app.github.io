@@ -1066,19 +1066,6 @@ code {
   overflow-wrap: anywhere;
 }
 
-/* Placeholder Marker for Review Before Go-Live */
-.todo-placeholder {
-  display: inline-block;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  background-color: var(--status-warn-bg);
-  color: var(--status-warn-fg);
-  border: 1px dashed var(--status-warn-accent);
-  border-radius: var(--radius-xs);
-  padding: 0 var(--space-2);
-  font-weight: 600;
-}
-
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
