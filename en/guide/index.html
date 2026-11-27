@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>How DiaCycle Works – App Guide</title>
-  <meta name="description" content="Complete functional guide to the DiaCycle Android app: custom components, optional variants, cycle start, single and joint replacements, reminders, collective alarms, history, and local data wipe.">
+  <title>How DiaRenew Works – App Guide</title>
+  <meta name="description" content="Complete functional guide to the DiaRenew Android app: custom components, optional variants, cycle start, single and joint replacements, reminders, collective alarms, history, and local data wipe.">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="../../assets/styles.css">
   <link rel="alternate" hreflang="de" href="../../anleitung/">
@@ -27,7 +27,7 @@
           <circle class="logo-cutout" cx="60" cy="65.4" r="6.5" />
           <circle class="logo-core" cx="60" cy="65.4" r="3.1" />
         </svg>
-        <span>DiaCycle</span>
+        <span>DiaRenew</span>
       </a>
 
       <div class="header-controls">
@@ -47,12 +47,12 @@
 
   <main id="main-content" class="container">
     <section class="card">
-      <h1>How DiaCycle Works</h1>
+      <h1>How DiaRenew Works</h1>
       <p class="page-meta">
-        Functional guide for <strong>DiaCycle</strong> (<code>de.diacycle.app</code>, Android 15+)
+        Functional guide for <strong>DiaRenew</strong> (<code>de.diarenew.app</code>, Android 15+)
       </p>
       <p class="hero-lead">
-        DiaCycle helps you organize recurring consumable replacements—such as infusion sets, tubing,
+        DiaRenew helps you organize recurring consumable replacements—such as infusion sets, tubing,
         reservoirs, or CGM sensors—entirely offline on your own device. Every replacement cycle runs
         independently, and replacements are recorded only after explicit confirmation.
       </p>
@@ -75,7 +75,7 @@
       <h2 id="overview-title">1. Core Principles &amp; App Structure</h2>
       <div class="guide-text">
         <p>
-          On first launch, DiaCycle displays a one-time welcome screen (“Your Components. Your Rhythm.”). After
+          On first launch, DiaRenew displays a one-time welcome screen (“Your Components. Your Rhythm.”). After
           tapping <strong>Start now</strong>, the app starts intentionally empty with zero pre-installed items:
           you define only the consumables you actually use.
         </p>
@@ -118,7 +118,7 @@
                 height="1720"
                 loading="lazy"
                 decoding="async"
-                alt="DiaCycle component editor with name field, icon selector, 1–20 day stepper, and variants section">
+                alt="DiaRenew component editor with name field, icon selector, 1–20 day stepper, and variants section">
             </picture>
           </div>
           <figcaption class="phone-caption">Create component: custom name, icon, 1–20 day interval, and optional variants</figcaption>
@@ -204,7 +204,7 @@
             <p>
               Tap <strong>Mark as replaced</strong> or <strong>Replace early</strong> to open the replacement
               sheet with a clickable date and time card (defaulting to <em>Now</em>, editable to any past time
-              after the previous replacement). DiaCycle classifies the entry as a <em>Planned</em>,
+              after the previous replacement). DiaRenew classifies the entry as a <em>Planned</em>,
               <em>Late</em>, or <em>Premature replacement</em> and previews the new due date.
             </p>
             <p>
@@ -223,7 +223,7 @@
             </p>
             <p>
               Where applicable, select each component’s variant and provide a premature reason per item. On
-              confirmation, DiaCycle creates an individual history entry and recalculates each cycle separately.
+              confirmation, DiaRenew creates an individual history entry and recalculates each cycle separately.
             </p>
           </div>
         </div>
@@ -276,10 +276,10 @@
           </p>
           <ul>
             <li><strong>Reminder (default 08:00):</strong> Sends a standard Android notification on a component’s due date using your smartphone’s default notification sound. If you replace the component beforehand, the pending reminder is skipped automatically.</li>
-            <li><strong>Collective Alarm (default 20:00):</strong> Checks from the configured alarm time onward whether any active components are due today or overdue. If items remain open, DiaCycle schedules a system alarm clock (<code>setAlarmClock</code>) backed by a short-lived playback service so the alarm rings reliably on Android’s alarm audio stream in the foreground, in the background, with the screen off, after closing DiaCycle from Recent Apps, on silent ringer mode, and—while alarms remain enabled—even if notification permission is denied, repeating every <strong>5 to 60 minutes</strong> (default: 15 minutes) across midnight until all due items are confirmed replaced or deactivated.</li>
+            <li><strong>Collective Alarm (default 20:00):</strong> Checks from the configured alarm time onward whether any active components are due today or overdue. If items remain open, DiaRenew schedules a system alarm clock (<code>setAlarmClock</code>) backed by a short-lived playback service so the alarm rings reliably on Android’s alarm audio stream in the foreground, in the background, with the screen off, after closing DiaRenew from Recent Apps, on silent ringer mode, and—while alarms remain enabled—even if notification permission is denied, repeating every <strong>5 to 60 minutes</strong> (default: 15 minutes) across midnight until all due items are confirmed replaced or deactivated.</li>
             <li><strong>Silencing &amp; ending an alarm cycle:</strong> Tapping the <em>“Stop sound”</em> notification action (as well as opening or swiping away the notification) immediately stops active 30-second sound playback; however, the 5–60 minute repeat cycle continues until all due components are confirmed replaced or deactivated.</li>
             <li><strong>Audible alarm tones &amp; vibration:</strong> Under <em>Alarm → Alarm tone</em>, choose between three bundled presets—<em>Critical Safety Alarm</em> (default: loops for up to 30 seconds on Android’s alarm audio stream while temporarily raising alarm volume to 100 % and restoring the prior level afterward), <em>Safety Alarm</em>, and <em>Classic Wake</em>—or pick your own device alarm tone via <em>Custom alarm tone</em> (all options support a direct 10-second preview), plus optional vibration. Safety alarms intentionally omit a silent option and do not override Android’s Do Not Disturb mode.</li>
-            <li><strong>Reboot, time-zone &amp; OS boundary resilience:</strong> After device reboots, app updates, time-zone or clock changes, or exact-alarm permission updates, DiaCycle reschedules pending alerts automatically. Swiping DiaCycle from Recent Apps does not cancel scheduled alarms; only manually triggering <em>Force stop</em> in Android System Settings pauses alerts until you open the app again. If notification or exact-alarm permission is missing, a banner links directly to system settings.</li>
+            <li><strong>Reboot, time-zone &amp; OS boundary resilience:</strong> After device reboots, app updates, time-zone or clock changes, or exact-alarm permission updates, DiaRenew reschedules pending alerts automatically. Swiping DiaRenew from Recent Apps does not cancel scheduled alarms; only manually triggering <em>Force stop</em> in Android System Settings pauses alerts until you open the app again. If notification or exact-alarm permission is missing, a banner links directly to system settings.</li>
           </ul>
         </div>
 
@@ -321,7 +321,7 @@
           </p>
           <ul>
             <li>After confirmation, the entry remains transparently marked as <em>Reverted</em> along with the correction timestamp.</li>
-            <li>DiaCycle immediately recalculates the latest valid replacement, next due date, due status, and pending reminders or alarms.</li>
+            <li>DiaRenew immediately recalculates the latest valid replacement, next due date, due status, and pending reminders or alarms.</li>
             <li>Reverting the sole cycle-start entry cleanly returns the component to <em>Not started</em>.</li>
           </ul>
         </div>
@@ -364,7 +364,7 @@
                 <li class="accent-swatch"><span class="accent-dot accent-dot--coral" aria-hidden="true"></span>Coral</li>
               </ul>
             </li>
-            <li><strong>About DiaCycle:</strong> Displays the installed app version, offline privacy summary, and non-medical-device notice.</li>
+            <li><strong>About DiaRenew:</strong> Displays the installed app version, offline privacy summary, and non-medical-device notice.</li>
             <li><strong>Delete all local data:</strong> After explicit confirmation, immediately stops any active tone preview or ongoing alarm playback, cancels all scheduled reminders/alarms, removes active notifications and app notification channels, wipes all local database tables including storage compaction, and resets the app to the welcome screen.</li>
           </ul>
         </div>
@@ -391,7 +391,7 @@
     <section class="callout callout--info section-block" role="note" aria-labelledby="guide-medical-title">
       <h2 id="guide-medical-title">Intended Use Notice (Non-Medical Tool)</h2>
       <p>
-        DiaCycle is solely a personal utility for organizing and documenting self-defined consumable replacement
+        DiaRenew is solely a personal utility for organizing and documenting self-defined consumable replacement
         schedules. It provides no medical advice and does not replace consultation with healthcare professionals
         or medical device manufacturer instructions. For full details on local data handling, please read the
         <a href="../privacy/">Privacy Policy</a>.
@@ -401,7 +401,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>DiaCycle · Android App (<code>de.diacycle.app</code>)</p>
+      <p>DiaRenew · Android App (<code>de.diarenew.app</code>)</p>
       <nav aria-label="Legal and documentation links">
         <ul class="footer-links">
           <li><a href="./" aria-current="page">How It Works</a></li>
