@@ -1,44 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="DiaRenew Logo">
-  <!-- Concentric CGM sensor inner ring -->
-  <path
-    fill="none"
-    stroke="#127F83"
-    stroke-opacity="0.35"
-    stroke-width="2.8"
-    d="M60,30.6 A29.4,29.4 0 1,1 60,89.4 A29.4,29.4 0 1,1 60,30.6 Z" />
-  <!-- Right clockwise cycle arc & arrowhead (Brand Petrol) -->
-  <path
-    fill="none"
-    stroke="#127F83"
-    stroke-width="7.4"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    d="M69.92,20.22 A41,41 0 0,1 79.09,96.28" />
+  <rect x="0" y="0" width="120" height="120" rx="28" fill="#F7FAFA" />
+  <!-- Upper clockwise cycle arrow (Primary Petrol) -->
   <path
     fill="#127F83"
-    stroke="#127F83"
-    stroke-width="3.6"
-    stroke-linejoin="round"
-    d="M72.67,98.99 L86.91,101.43 L77.76,87.34 Z" />
-  <!-- Left clockwise cycle arc & arrowhead (Turquoise) -->
+    d="M 10.4,66.1 A 50.0,50.0 0 0,1 89.4,19.6 L 96.2,15.7 Q 98.4,14.4 99.0,16.9 L 103.0,37.4 Q 103.5,39.9 101.0,39.4 L 80.4,35.3 Q 77.9,34.8 79.4,32.8 L 82.5,29.1 A 38.2,38.2 0 0,0 21.8,58.7 Z" />
+  <!-- Lower clockwise cycle arrow (Deep Petrol) -->
+  <path
+    fill="#06373A"
+    d="M 107.9,45.8 A 50.0,50.0 0 0,1 25.3,96.0 L 19.7,98.0 Q 17.4,98.8 17.2,96.4 L 15.6,76.3 Q 15.4,73.8 17.8,74.6 L 37.2,80.8 Q 39.6,81.6 37.8,83.3 L 33.5,87.5 A 38.2,38.2 0 0,0 97.0,50.4 Z" />
+  <!-- Insulin pump body and connector with even-odd cutouts -->
+  <path
+    fill="#06373A"
+    fill-rule="evenodd"
+    d="M 35.3,48.2 L 44.6,48.2 L 44.6,44.6 Q 44.6,43.2 46.0,43.2 L 53.6,43.2 Q 55.0,43.2 55.0,44.6 L 55.0,48.2 L 60.8,48.2 Q 64.9,48.2 64.9,52.3 L 64.9,72.6 Q 64.9,76.7 60.8,76.7 L 35.3,76.7 Q 31.2,76.7 31.2,72.6 L 31.2,52.3 Q 31.2,48.2 35.3,48.2 Z M 47.2,45.1 L 52.4,45.1 Q 53.0,45.1 53.0,45.7 L 53.0,47.6 Q 53.0,48.2 52.4,48.2 L 47.2,48.2 Q 46.6,48.2 46.6,47.6 L 46.6,45.7 Q 46.6,45.1 47.2,45.1 Z M 37.1,52.0 L 59.1,52.0 Q 60.6,52.0 60.6,53.5 L 60.6,62.7 Q 60.6,64.2 59.1,64.2 L 37.1,64.2 Q 35.6,64.2 35.6,62.7 L 35.6,53.5 Q 35.6,52.0 37.1,52.0 Z M 46.8,68.0 A 2.5,2.5 0 1,0 46.8,73.0 A 2.5,2.5 0 1,0 46.8,68.0 Z M 57.7,68.0 A 2.5,2.5 0 1,0 57.7,73.0 A 2.5,2.5 0 1,0 57.7,68.0 Z" />
+  <!-- Catheter tubing -->
   <path
     fill="none"
-    stroke="#4AC6BA"
-    stroke-width="7.4"
+    stroke="#06373A"
+    stroke-width="2.6"
     stroke-linecap="round"
     stroke-linejoin="round"
-    d="M50.08,99.78 A41,41 0 0,1 40.91,23.72" />
+    d="M 50.8,43.2 C 52.4,35.8 57.5,34.1 62.6,34.1 C 71.5,34.1 78.0,41.5 76.0,50.4 C 74.8,55.5 71.0,60.0 72.4,68.5" />
+  <!-- Infusion sensor ring and center dot -->
   <path
-    fill="#4AC6BA"
-    stroke="#4AC6BA"
-    stroke-width="3.6"
-    stroke-linejoin="round"
-    d="M47.33,21.01 L33.09,18.57 L42.24,32.66 Z" />
-  <!-- Central droplet -->
-  <path
-    fill="#127F83"
-    d="M60,36.1 C63.9,42.3 70.05,51.05 73.59,56.22 A16.4,16.4 0 1,1 46.41,56.22 C49.95,51.05 56.1,42.3 60,36.1 Z" />
-  <!-- White sensor ring & turquoise core dot -->
-  <circle cx="60" cy="65.4" r="6.5" fill="#FFFFFF" />
-  <circle cx="60" cy="65.4" r="3.1" fill="#4AC6BA" />
+    fill="#06373A"
+    fill-rule="evenodd"
+    d="M 82.2,59.4 A 10.8,10.8 0 1,0 82.2,81.0 A 10.8,10.8 0 1,0 82.2,59.4 Z M 82.2,61.4 A 8.8,8.8 0 1,0 82.2,79.0 A 8.8,8.8 0 1,0 82.2,61.4 Z M 82.2,68.3 A 1.9,1.9 0 1,0 82.2,72.1 A 1.9,1.9 0 1,0 82.2,68.3 Z" />
 </svg>

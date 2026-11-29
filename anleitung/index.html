@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>So funktioniert DiaRenew – Anleitung &amp; Funktionsweise</title>
-  <meta name="description" content="Vollständige Funktionsbeschreibung der Android-App DiaRenew: Komponenten, Varianten, Zyklusstart, Einzel- und Sammelwechsel, Erinnerungen, Sammel-Alarme, Historie und lokale Datenlöschung.">
+  <meta name="description" content="Vollständige Funktionsbeschreibung der Android-App DiaRenew: Komponenten, Varianten, Zyklusstart, Einzel- und Sammelwechsel, Erinnerungen, Sammel-Alarme, Historie, verschlüsseltes Backup, optionaler Familien-Sync und Datenlöschung.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="alternate" hreflang="de" href="./">
@@ -18,16 +18,13 @@
     <div class="container header-inner">
       <a class="brand-link" href="../">
         <svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-          <path class="logo-ring" d="M60,30.6 A29.4,29.4 0 1,1 60,89.4 A29.4,29.4 0 1,1 60,30.6 Z" />
-          <path class="logo-arc-primary" d="M69.92,20.22 A41,41 0 0,1 79.09,96.28" />
-          <path class="logo-arrow-primary" d="M72.67,98.99 L86.91,101.43 L77.76,87.34 Z" />
-          <path class="logo-arc-accent" d="M50.08,99.78 A41,41 0 0,1 40.91,23.72" />
-          <path class="logo-arrow-accent" d="M47.33,21.01 L33.09,18.57 L42.24,32.66 Z" />
-          <path class="logo-drop" d="M60,36.1 C63.9,42.3 70.05,51.05 73.59,56.22 A16.4,16.4 0 1,1 46.41,56.22 C49.95,51.05 56.1,42.3 60,36.1 Z" />
-          <circle class="logo-cutout" cx="60" cy="65.4" r="6.5" />
-          <circle class="logo-core" cx="60" cy="65.4" r="3.1" />
+          <path class="logo-arrow-accent" d="M 10.4,66.1 A 50.0,50.0 0 0,1 89.4,19.6 L 96.2,15.7 Q 98.4,14.4 99.0,16.9 L 103.0,37.4 Q 103.5,39.9 101.0,39.4 L 80.4,35.3 Q 77.9,34.8 79.4,32.8 L 82.5,29.1 A 38.2,38.2 0 0,0 21.8,58.7 Z" />
+          <path class="logo-deep-fill" d="M 107.9,45.8 A 50.0,50.0 0 0,1 25.3,96.0 L 19.7,98.0 Q 17.4,98.8 17.2,96.4 L 15.6,76.3 Q 15.4,73.8 17.8,74.6 L 37.2,80.8 Q 39.6,81.6 37.8,83.3 L 33.5,87.5 A 38.2,38.2 0 0,0 97.0,50.4 Z" />
+          <path class="logo-deep-fill" fill-rule="evenodd" d="M 35.3,48.2 L 44.6,48.2 L 44.6,44.6 Q 44.6,43.2 46.0,43.2 L 53.6,43.2 Q 55.0,43.2 55.0,44.6 L 55.0,48.2 L 60.8,48.2 Q 64.9,48.2 64.9,52.3 L 64.9,72.6 Q 64.9,76.7 60.8,76.7 L 35.3,76.7 Q 31.2,76.7 31.2,72.6 L 31.2,52.3 Q 31.2,48.2 35.3,48.2 Z M 47.2,45.1 L 52.4,45.1 Q 53.0,45.1 53.0,45.7 L 53.0,47.6 Q 53.0,48.2 52.4,48.2 L 47.2,48.2 Q 46.6,48.2 46.6,47.6 L 46.6,45.7 Q 46.6,45.1 47.2,45.1 Z M 37.1,52.0 L 59.1,52.0 Q 60.6,52.0 60.6,53.5 L 60.6,62.7 Q 60.6,64.2 59.1,64.2 L 37.1,64.2 Q 35.6,64.2 35.6,62.7 L 35.6,53.5 Q 35.6,52.0 37.1,52.0 Z M 46.8,68.0 A 2.5,2.5 0 1,0 46.8,73.0 A 2.5,2.5 0 1,0 46.8,68.0 Z M 57.7,68.0 A 2.5,2.5 0 1,0 57.7,73.0 A 2.5,2.5 0 1,0 57.7,68.0 Z" />
+          <path class="logo-deep-stroke" d="M 50.8,43.2 C 52.4,35.8 57.5,34.1 62.6,34.1 C 71.5,34.1 78.0,41.5 76.0,50.4 C 74.8,55.5 71.0,60.0 72.4,68.5" />
+          <path class="logo-deep-fill" fill-rule="evenodd" d="M 82.2,59.4 A 10.8,10.8 0 1,0 82.2,81.0 A 10.8,10.8 0 1,0 82.2,59.4 Z M 82.2,61.4 A 8.8,8.8 0 1,0 82.2,79.0 A 8.8,8.8 0 1,0 82.2,61.4 Z M 82.2,68.3 A 1.9,1.9 0 1,0 82.2,72.1 A 1.9,1.9 0 1,0 82.2,68.3 Z" />
         </svg>
-        <span>DiaRenew</span>
+        <span class="sr-only">DiaRenew</span><span aria-hidden="true"><span class="brand-wordmark-lead">Dia</span><span class="brand-wordmark-accent">Renew</span></span>
       </a>
 
       <div class="header-controls">
@@ -53,8 +50,9 @@
       </p>
       <p class="hero-lead">
         DiaRenew organisiert regelmäßige Wechsel von Verbrauchskomponenten – etwa Infusionssets, Schläuchen,
-        Reservoirs oder CGM-Sensoren – vollständig offline auf deinem Gerät. Jeder Zyklus läuft unabhängig,
-        jeder Wechsel wird erst nach deiner ausdrücklichen Bestätigung gespeichert.
+        Reservoirs oder CGM-Sensoren – standardmäßig vollständig offline auf deinem Gerät. Jeder Zyklus läuft
+        unabhängig, jeder Wechsel wird erst nach deiner ausdrücklichen Bestätigung gespeichert; ergänzend
+        stehen passwortverschlüsselte Backups und ein optionaler Zero-Knowledge Familien-Sync bereit.
       </p>
 
       <nav class="toc-card" aria-labelledby="guide-toc-title">
@@ -66,7 +64,7 @@
           <li><a href="#replacements">4. Einzel-, Vorzeitig- &amp; Sammelwechsel</a></li>
           <li><a href="#notifications">5. Erinnerungen &amp; Sammel-Alarme</a></li>
           <li><a href="#history">6. Wechselhistorie &amp; Rückgängig machen</a></li>
-          <li><a href="#settings">7. Darstellung &amp; lokale Datenlöschung</a></li>
+          <li><a href="#settings">7. Darstellung, Backup, Familien-Sync &amp; Datenlöschung</a></li>
         </ol>
       </nav>
     </section>
@@ -84,7 +82,7 @@
           <li><strong>Übersicht:</strong> Zeigt alle aktiven Komponenten sortiert nach Dringlichkeit, Zählkacheln für <em>Aktiv</em>, <em>Heute</em> und <em>Überfällig</em> sowie Schnellaktionen für Start und Wechsel.</li>
           <li><strong>Komponenten:</strong> Verwaltet aktive und deaktivierte Komponenten über den Segment-Umschalter <em>Aktiv (N)</em> / <em>Inaktiv (N)</em> und den mittigen <strong>+</strong>-Button.</li>
           <li><strong>Historie:</strong> Protokolliert jeden bestätigten oder rückgängig gemachten Wechsel chronologisch in Tagesgruppen.</li>
-          <li><strong>Einstellungen:</strong> Konfiguriert Erinnerung und Alarm getrennt, den Alarmton, die Darstellung und bei Bedarf die vollständige Löschung aller lokalen Daten.</li>
+          <li><strong>Einstellungen:</strong> Konfiguriert Erinnerung und Alarm getrennt, den Alarmton, die Darstellung, verschlüsselte Backups (<em>Daten &amp; Sicherung</em>), den optionalen <em>Familien-Sync</em> sowie die vollständige Löschung aller lokalen Daten.</li>
         </ul>
       </div>
     </section>
@@ -283,6 +281,7 @@
             <li><strong>Erinnerung (Standard 08:00 Uhr):</strong> Sendet am Fälligkeitstag einer Komponente eine normale Android-Benachrichtigung mit dem Standard-Benachrichtigungston deines Smartphones. Wurde die Komponente bereits vor der eingestellten Uhrzeit gewechselt, entfällt die Erinnerung automatisch.</li>
             <li><strong>Sammel-Alarm (Standard 20:00 Uhr):</strong> Prüft ab der Alarmuhrzeit, ob aktive Komponenten heute fällig oder überfällig sind. Sind noch Wechsel offen, plant DiaRenew den Sammel-Alarm als Android-Systemwecker (<code>setAlarmClock</code>) und sichert die Wiedergabe durch einen kurzlebigen Wiedergabedienst ab – damit der Alarm im Vordergrund, im Hintergrund, bei ausgeschaltetem Bildschirm, nach dem Schließen der App über den App-Umschalter, im Lautlos-Modus des Klingeltons und bei aktiviertem Alarm selbst bei abgelehnter Benachrichtigungsberechtigung auf dem Android-Wecker-Kanal ertönt und sich alle <strong>5 bis 60 Minuten</strong> (Standard: 15 Minuten) wiederholt.</li>
             <li><strong>Beenden &amp; Stummschalten des Alarms:</strong> Über die Benachrichtigungs-Aktion <em>„Ton stoppen“</em> (sowie durch Öffnen oder Wegwischen der Benachrichtigung) stoppst du eine laufende 30-Sekunden-Tonwiedergabe sofort; der eingestellte 5–60-Minuten-Wiederholungszyklus läuft jedoch weiter, bis alle fälligen Komponenten bestätigt gewechselt oder deaktiviert wurden.</li>
+            <li><strong>Stumme Unterdrückung bei Partner-Wechsel (Familien-Sync):</strong> Ist eine aktive Sync-Gruppe eingerichtet, prüft DiaRenew vor jeder Erinnerung und jeder Alarm-Auslösung kurzzeitig über den Server (höchstens 1,8 s Wartezeit, Fail-Safe-Open), ob ein gekoppeltes Familiengerät die fällige Komponente bereits gewechselt hat. Falls ja, entfallen Meldung und Alarmton automatisch und lautlos.</li>
             <li><strong>Hörbarer Alarmton &amp; Vibration:</strong> Unter <em>Alarm → Alarmton</em> wählst du zwischen drei eingebauten Tönen – <em>Kritischer Sicherheits-Alarm</em> (Standard: spielt bis zu 30 Sekunden in Schleife über den Android-Wecker-Kanal, hebt die Wecker-Lautstärke während der Wiedergabe temporär auf 100 % an und stellt danach den Ausgangswert wieder her), <em>Sicherheits-Alarm</em> und <em>Klassischer Weckalarm</em> – oder über <em>Eigener Alarmton</em> einem Alarmton aus deinen Geräteeinstellungen (alle Optionen mit direkter 10-Sekunden-Vorschau) sowie optionaler Vibration. Sicherheits-Alarme haben bewusst keine Lautlos-Option und durchbrechen keinen aktivierten <em>Nicht stören</em>-Modus.</li>
             <li><strong>Neustart-, Zeitzonen- &amp; Systemschutz:</strong> Nach einem Smartphone-Neustart, App-Update, einer Zeitzonen- oder Uhrzeitänderung sowie bei Änderungen der Alarmberechtigung plant DiaRenew alle ausstehenden Erinnerungen und Alarme selbstständig neu; normales Wegwischen der App beendet geplante Alarme nicht (nur ein manuelles <em>„Beenden erzwingen“</em> in den Android-Systemeinstellungen stoppt Alarme bis zum nächsten App-Start). Fehlt eine Benachrichtigungs- oder Exakt-Alarm-Berechtigung, zeigt die App ein Hinweisbanner mit Direktlink in die Systemeinstellungen.</li>
           </ul>
@@ -319,7 +318,10 @@
           <p>
             Jeder Historieneintrag hält neben dem tatsächlichen Wechselzeitpunkt und dem Erfassungszeitpunkt
             auch die damals verwendete Variante, das zu diesem Zeitpunkt gültige Intervall, die Einstufung
-            (<em>Regulär</em> oder <em>Vorzeitig</em>) sowie einen eventuellen Wechselgrund fest.
+            (<em>Regulär</em> oder <em>Vorzeitig</em>), einen eventuellen Wechselgrund sowie bei aktiviertem
+            Familien-Sync das optionale Gerätekürzel (<em>„Erfasst von: …“</em>) fest. Wurden zwei gültige
+            Wechsel derselben Komponente innerhalb von 60 Minuten auf verschiedenen Geräten erfasst, erscheint
+            auf <em>Übersicht</em> und <em>Historie</em> ein schließbares Warnbanner zur Prüfung.
           </p>
           <p>
             Tippe auf einen Eintrag, um die <strong>Wechseldetails</strong> zu öffnen und ihn bei Bedarf
@@ -352,11 +354,11 @@
     </section>
 
     <section id="settings" class="card guide-section" aria-labelledby="settings-title">
-      <h2 id="settings-title">7. Darstellung &amp; lokale Datenlöschung</h2>
+      <h2 id="settings-title">7. Darstellung, Backup, Familien-Sync &amp; Datenlöschung</h2>
       <div class="guide-split">
         <div class="guide-text">
           <p>
-            Unter <strong>Einstellungen → App</strong> findest du drei Bereiche zur Anpassung und Kontrolle
+            Unter <strong>Einstellungen → App</strong> findest du fünf Bereiche zur Anpassung und Sicherung
             deiner App:
           </p>
           <ul>
@@ -371,8 +373,10 @@
                 <li class="accent-swatch"><span class="accent-dot accent-dot--coral" aria-hidden="true"></span>Koralle</li>
               </ul>
             </li>
-            <li><strong>Über DiaRenew:</strong> Zeigt die installierte App-Version, den Offline-Datenschutzhinweis sowie den Hinweis zur Zweckbestimmung.</li>
-            <li><strong>Alle lokalen Daten löschen:</strong> Beendet nach ausdrücklicher Bestätigung alle aktiven Tonvorschauen sowie eine laufende Alarmwiedergabe, entfernt Benachrichtigungen und App-Benachrichtigungskanäle, bricht geplante Erinnerungen und Alarme ab, leert sämtliche lokalen Datenbanktabellen inklusive Speicherbereinigung und setzt die App wieder in den leeren Ausgangszustand (Willkommensansicht) zurück.</li>
+            <li><strong>Daten &amp; Sicherung:</strong> Passwortverschlüsseltes lokales Backup (<code>.diabackup</code>) erstellen, prüfen und wiederherstellen.</li>
+            <li><strong>Familien-Sync:</strong> Optionaler, Ende-zu-Ende-verschlüsselter Abgleich über deinen eigenen Sync-Server.</li>
+            <li><strong>Über DiaRenew:</strong> Zeigt die installierte App-Version, den Datenschutzhinweis sowie den Hinweis zur Zweckbestimmung.</li>
+            <li><strong>Alle lokalen Daten löschen:</strong> Beendet nach ausdrücklicher Bestätigung aktive Tonvorschauen und Alarmwiedergaben, entfernt Benachrichtigungen und Kanäle, bricht Erinnerungen und Alarme ab, leert alle lokalen Datenbanktabellen inklusive <code>PRAGMA secure_delete = ON</code>, vernichtet alle lokalen Sync-Schlüssel im Android Keystore und kehrt zur Willkommensansicht zurück.</li>
           </ul>
         </div>
 
@@ -391,6 +395,73 @@
             </picture>
           </div>
           <figcaption class="phone-caption">Unterseite „Darstellung“: Hell-, Dunkel- oder Systemmodus und sechs Akzentfarben</figcaption>
+        </figure>
+      </div>
+
+      <div class="guide-subgrid">
+        <div class="guide-mini-card">
+          <h3>Daten &amp; Sicherung (<code>.diabackup</code>)</h3>
+          <p>
+            Erstelle eine passwortverschlüsselte Sicherungsdatei (12–128 Zeichen, <code>PBKDF2-HMAC-SHA256</code>
+            + <code>AES-256-GCM</code>) für alle Komponenten, Varianten und Historieneinträge – ohne
+            Geräteeinstellungen.
+          </p>
+          <p>
+            Vor dem Einspielen entschlüsselt DiaRenew die Datei in eine <strong>Geprüfte Vorschau</strong> mit
+            Erstellungszeitpunkt und Zählern. Sind bereits lokale Daten vorhanden, wählst du zwischen
+            <strong>Zusammenführen</strong> (deterministischer Merge) und <strong>Lokale Fachdaten ersetzen</strong>.
+          </p>
+        </div>
+
+        <div class="guide-mini-card">
+          <h3>Optionaler Familien-Sync (Zero-Knowledge)</h3>
+          <p>
+            Verbinde mehrere Smartphones Ende-zu-Ende-verschlüsselt ausschließlich über deinen eigenen
+            selbst gehosteten Sync-Server (<code>TLS 1.3</code>, optional bzw. im VPN-/Heimnetz-Modus
+            verpflichtend mit <code>SPKI-SHA256</code>-Zertifikat-Pin). Geräteeinstellungen bleiben immer lokal.
+          </p>
+          <p>
+            Zweitgeräte werden über eine lokale <code>.diapair</code>-Datei plus einen 5 Minuten gültigen
+            6-stelligen Einmal-PIN (ohne Zwischenablage) gekoppelt. Ein Geräte-Widerruf rotiert automatisch den
+            Gruppenschlüssel (<code>Schlüsselepoche + 1</code>); über <em>Sync-Gruppe verlassen</em> oder
+            <em>Nur lokal trennen</em> bleiben alle lokalen Fachdaten erhalten.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-screens-pair">
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/backup-dark.png">
+              <img
+                class="phone-shot"
+                src="../assets/screens/backup-light.png"
+                width="824"
+                height="1720"
+                loading="lazy"
+                decoding="async"
+                alt="Unterseite Daten &amp; Sicherung mit Backup erstellen, Dateiauswahl und geprüfter Wiederherstellungsvorschau">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">„Daten &amp; Sicherung“: verschlüsseltes Backup und geprüfte Vorschau mit Merge-Auswahl</figcaption>
+        </figure>
+
+        <figure class="phone-figure">
+          <div class="phone-frame">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/family-sync-dark.png">
+              <img
+                class="phone-shot"
+                src="../assets/screens/family-sync-light.png"
+                width="824"
+                height="1720"
+                loading="lazy"
+                decoding="async"
+                alt="Unterseite Familien-Sync mit aktiver Sync-Gruppe, gekoppelten Geräten, Widerrufen und Einmal-PIN-Box">
+            </picture>
+          </div>
+          <figcaption class="phone-caption">„Familien-Sync“: aktive Sync-Gruppe, gekoppelte Geräte und Einmal-PIN für Zweitgeräte</figcaption>
         </figure>
       </div>
     </section>

@@ -8,19 +8,19 @@
   --bg-surface: #FFFFFF;
   --bg-surface-soft: #EDF6F6;
   --bg-primary-container: #BCE9DF;
-  --on-primary-container: #0E6468;
+  --on-primary-container: #06373A;
   --bg-secondary-container: #EDF6F6;
   --on-secondary-container: #174348;
 
-  --text-primary: #173437;
-  --text-secondary: #496366;
+  --text-primary: #122021;
+  --text-secondary: #3B5254;
 
   --primary: #127F83;
   --primary-hover: #0E6468;
   --on-primary: #FFFFFF;
 
-  --border-subtle: #C7DADA;
-  --border-strong: #668184;
+  --border-subtle: #C5D8D9;
+  --border-strong: #6B8587;
 
   --status-ok-bg: #DCFCE7;
   --status-ok-fg: #166534;
@@ -42,9 +42,9 @@
   --status-neutral-fg: #3B5254;
   --status-neutral-accent: #668184;
 
-  --logo-primary: #127F83;
-  --logo-accent: #4AC6BA;
-  --logo-cutout: #FFFFFF;
+  --logo-accent: var(--primary);
+  --logo-deep: var(--on-primary-container);
+  --logo-wordmark-lead: var(--on-primary-container);
 
   --shadow-card: 0 1px 2px rgba(23, 52, 55, 0.06);
 
@@ -69,23 +69,23 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-page: #0D191A;
+    --bg-page: #0E1718;
     --bg-surface: #142324;
-    --bg-surface-soft: #263A3C;
-    --bg-primary-container: #004F52;
+    --bg-surface-soft: #213437;
+    --bg-primary-container: #0B4F52;
     --on-primary-container: #BCE9DF;
     --bg-secondary-container: #263F41;
     --on-secondary-container: #D5EEEE;
 
-    --text-primary: #E0EEEE;
-    --text-secondary: #B4CBCC;
+    --text-primary: #E3EFF0;
+    --text-secondary: #B4CACB;
 
-    --primary: #80D5D6;
+    --primary: #66D3D6;
     --primary-hover: #BCE9DF;
     --on-primary: #003739;
 
-    --border-subtle: #3D5658;
-    --border-strong: #819D9F;
+    --border-subtle: #344B4E;
+    --border-strong: #7E9698;
 
     --status-ok-bg: #143B25;
     --status-ok-fg: #86EFAC;
@@ -107,9 +107,9 @@
     --status-neutral-fg: #B4CACB;
     --status-neutral-accent: #819D9F;
 
-    --logo-primary: #80D5D6;
-    --logo-accent: #4AC6BA;
-    --logo-cutout: #142324;
+    --logo-accent: var(--primary);
+    --logo-deep: var(--on-primary-container);
+    --logo-wordmark-lead: var(--text-primary);
 
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
   }
@@ -168,6 +168,19 @@ a:hover {
   top: var(--space-4);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  user-select: none;
+}
+
 .container {
   width: 100%;
   max-width: 60rem;
@@ -222,54 +235,33 @@ a:hover {
   flex-shrink: 0;
 }
 
+.brand-wordmark-lead {
+  color: var(--logo-wordmark-lead);
+}
+
+.brand-wordmark-accent {
+  color: var(--logo-accent);
+}
+
+.brand-link:hover .brand-wordmark-lead {
+  color: var(--primary);
+}
+
 /* Brand SVG Token Styling */
-.logo-ring {
-  fill: none;
-  stroke: var(--logo-primary);
-  stroke-opacity: 0.35;
-  stroke-width: 2.8;
-}
-
-.logo-arc-primary {
-  fill: none;
-  stroke: var(--logo-primary);
-  stroke-width: 7.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.logo-arrow-primary {
-  fill: var(--logo-primary);
-  stroke: var(--logo-primary);
-  stroke-width: 3.6;
-  stroke-linejoin: round;
-}
-
-.logo-arc-accent {
-  fill: none;
-  stroke: var(--logo-accent);
-  stroke-width: 7.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .logo-arrow-accent {
   fill: var(--logo-accent);
-  stroke: var(--logo-accent);
-  stroke-width: 3.6;
+}
+
+.logo-deep-fill {
+  fill: var(--logo-deep);
+}
+
+.logo-deep-stroke {
+  fill: none;
+  stroke: var(--logo-deep);
+  stroke-width: 2.6;
+  stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.logo-drop {
-  fill: var(--logo-primary);
-}
-
-.logo-cutout {
-  fill: var(--logo-cutout);
-}
-
-.logo-core {
-  fill: var(--logo-accent);
 }
 
 .header-controls {

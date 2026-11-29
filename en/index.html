@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>DiaRenew – Your Components. Your Rhythm.</title>
-  <meta name="description" content="DiaRenew is a fully local, offline Android app for organizing replacement cycles of insulin pump and CGM consumables – no account, no tracking, no cloud backup.">
+  <meta name="description" content="DiaRenew is an offline-first Android app for organizing replacement cycles of insulin pump and CGM consumables – with encrypted local backups and optional zero-knowledge Family Sync on your own server.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="alternate" hreflang="de" href="../">
@@ -18,16 +18,13 @@
     <div class="container header-inner">
       <a class="brand-link" href="./">
         <svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-          <path class="logo-ring" d="M60,30.6 A29.4,29.4 0 1,1 60,89.4 A29.4,29.4 0 1,1 60,30.6 Z" />
-          <path class="logo-arc-primary" d="M69.92,20.22 A41,41 0 0,1 79.09,96.28" />
-          <path class="logo-arrow-primary" d="M72.67,98.99 L86.91,101.43 L77.76,87.34 Z" />
-          <path class="logo-arc-accent" d="M50.08,99.78 A41,41 0 0,1 40.91,23.72" />
-          <path class="logo-arrow-accent" d="M47.33,21.01 L33.09,18.57 L42.24,32.66 Z" />
-          <path class="logo-drop" d="M60,36.1 C63.9,42.3 70.05,51.05 73.59,56.22 A16.4,16.4 0 1,1 46.41,56.22 C49.95,51.05 56.1,42.3 60,36.1 Z" />
-          <circle class="logo-cutout" cx="60" cy="65.4" r="6.5" />
-          <circle class="logo-core" cx="60" cy="65.4" r="3.1" />
+          <path class="logo-arrow-accent" d="M 10.4,66.1 A 50.0,50.0 0 0,1 89.4,19.6 L 96.2,15.7 Q 98.4,14.4 99.0,16.9 L 103.0,37.4 Q 103.5,39.9 101.0,39.4 L 80.4,35.3 Q 77.9,34.8 79.4,32.8 L 82.5,29.1 A 38.2,38.2 0 0,0 21.8,58.7 Z" />
+          <path class="logo-deep-fill" d="M 107.9,45.8 A 50.0,50.0 0 0,1 25.3,96.0 L 19.7,98.0 Q 17.4,98.8 17.2,96.4 L 15.6,76.3 Q 15.4,73.8 17.8,74.6 L 37.2,80.8 Q 39.6,81.6 37.8,83.3 L 33.5,87.5 A 38.2,38.2 0 0,0 97.0,50.4 Z" />
+          <path class="logo-deep-fill" fill-rule="evenodd" d="M 35.3,48.2 L 44.6,48.2 L 44.6,44.6 Q 44.6,43.2 46.0,43.2 L 53.6,43.2 Q 55.0,43.2 55.0,44.6 L 55.0,48.2 L 60.8,48.2 Q 64.9,48.2 64.9,52.3 L 64.9,72.6 Q 64.9,76.7 60.8,76.7 L 35.3,76.7 Q 31.2,76.7 31.2,72.6 L 31.2,52.3 Q 31.2,48.2 35.3,48.2 Z M 47.2,45.1 L 52.4,45.1 Q 53.0,45.1 53.0,45.7 L 53.0,47.6 Q 53.0,48.2 52.4,48.2 L 47.2,48.2 Q 46.6,48.2 46.6,47.6 L 46.6,45.7 Q 46.6,45.1 47.2,45.1 Z M 37.1,52.0 L 59.1,52.0 Q 60.6,52.0 60.6,53.5 L 60.6,62.7 Q 60.6,64.2 59.1,64.2 L 37.1,64.2 Q 35.6,64.2 35.6,62.7 L 35.6,53.5 Q 35.6,52.0 37.1,52.0 Z M 46.8,68.0 A 2.5,2.5 0 1,0 46.8,73.0 A 2.5,2.5 0 1,0 46.8,68.0 Z M 57.7,68.0 A 2.5,2.5 0 1,0 57.7,73.0 A 2.5,2.5 0 1,0 57.7,68.0 Z" />
+          <path class="logo-deep-stroke" d="M 50.8,43.2 C 52.4,35.8 57.5,34.1 62.6,34.1 C 71.5,34.1 78.0,41.5 76.0,50.4 C 74.8,55.5 71.0,60.0 72.4,68.5" />
+          <path class="logo-deep-fill" fill-rule="evenodd" d="M 82.2,59.4 A 10.8,10.8 0 1,0 82.2,81.0 A 10.8,10.8 0 1,0 82.2,59.4 Z M 82.2,61.4 A 8.8,8.8 0 1,0 82.2,79.0 A 8.8,8.8 0 1,0 82.2,61.4 Z M 82.2,68.3 A 1.9,1.9 0 1,0 82.2,72.1 A 1.9,1.9 0 1,0 82.2,68.3 Z" />
         </svg>
-        <span>DiaRenew</span>
+        <span class="sr-only">DiaRenew</span><span aria-hidden="true"><span class="brand-wordmark-lead">Dia</span><span class="brand-wordmark-accent">Renew</span></span>
       </a>
 
       <div class="header-controls">
@@ -57,22 +54,23 @@
       </div>
 
       <div class="hero-content">
-        <h1 id="hero-title">DiaRenew</h1>
+        <h1 id="hero-title"><span class="sr-only">DiaRenew</span><span aria-hidden="true"><span class="brand-wordmark-lead">Dia</span><span class="brand-wordmark-accent">Renew</span></span></h1>
         <p class="hero-tagline">Your Components. Your Rhythm.</p>
         <p class="hero-lead">
           DiaRenew is an Android app (Android 15+) designed to help people with diabetes, parents, and
           caregivers plan replacement intervals for insulin pump and CGM consumables, receive reliable
-          reminders, and keep an auditable log – 100% locally on your device without a user account.
+          reminders, and keep an auditable log – offline-first on your device by default, with encrypted
+          local backups and optional zero-knowledge Family Sync via your own self-hosted server.
         </p>
         <div class="button-row">
           <a class="btn btn-primary" href="./guide/">How the App Works</a>
           <a class="btn btn-secondary" href="./privacy/">Privacy Policy</a>
         </div>
         <ul class="badge-strip" aria-label="Core privacy guarantees">
-          <li class="status-badge">100% Local &amp; Offline</li>
-          <li class="status-badge">No Internet Permission</li>
-          <li class="status-badge">No Cloud Backup</li>
-          <li class="status-badge">No Tracking &amp; No Ads</li>
+          <li class="status-badge">100% Offline-First</li>
+          <li class="status-badge">No Account &amp; No Tracking</li>
+          <li class="status-badge">Encrypted Backup (.diabackup)</li>
+          <li class="status-badge">Optional E2EE Family Sync</li>
         </ul>
       </div>
     </section>
@@ -240,10 +238,47 @@
             </svg>
           </div>
           <div class="feature-body">
-            <h3>100% Local Data Control</h3>
+            <h3>Offline-First &amp; Local Data Control</h3>
             <p>
-              No internet permission, no cloud backup, and no tracking. Use “Delete all local data” in
-              Settings at any time to permanently erase all entries and stop scheduled alerts.
+              100% offline by default with no account, provider cloud, or network traffic (internet access is
+              used solely after explicitly configuring your own Family Sync). Use “Delete all local data” in
+              Settings anytime to erase all entries and local sync keys.
+            </p>
+          </div>
+        </article>
+
+        <article class="card feature-card">
+          <div class="feature-icon-wrap" aria-hidden="true">
+            <svg class="feature-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              <rect x="9.5" y="10.5" width="5" height="4.5" rx="1" />
+              <path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Encrypted Local Backup (.diabackup)</h3>
+            <p>
+              Back up components, variants, and history with a password (AES-256-GCM) to a local file—with
+              verified preview inspection before restoring and explicit merge or replace options.
+            </p>
+          </div>
+        </article>
+
+        <article class="card feature-card">
+          <div class="feature-icon-wrap" aria-hidden="true">
+            <svg class="feature-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Optional Zero-Knowledge Family Sync</h3>
+            <p>
+              Synchronize consumable data end-to-end encrypted exclusively via your own sync server—featuring
+              .diapair + 6-digit one-time PIN pairing, key rotation on revocation, and silent suppression of
+              partner-completed replacements before reminders and alarms.
             </p>
           </div>
         </article>
