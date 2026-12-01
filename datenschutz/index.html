@@ -47,14 +47,14 @@
       <h1>Datenschutzerklärung</h1>
       <p class="page-meta">
         Für die Android-App <strong>DiaRenew</strong> (<code>de.diarenew.app</code>) und diese Informationswebseite ·
-        Stand: 29. November 2026
+        Stand: 1. Dezember 2026
       </p>
 
       <aside class="callout callout--ok" aria-labelledby="summary-title">
         <h2 id="summary-title">Datenschutz auf einen Blick</h2>
         <ul>
           <li><strong>100 % Offline-First:</strong> Alle in DiaRenew eingegebenen Daten werden standardmäßig ausschließlich lokal auf deinem Android-Gerät gespeichert; der App-Anbieter betreibt keinerlei eigene Server oder Konten.</li>
-          <li><strong>Netzwerk nur beim optionalen Familien-Sync:</strong> Die Android-Berechtigung <code>INTERNET</code> ist technisch strikt auf den standardmäßig deaktivierten Opt-in-Adapter <code>Familien-Sync</code> begrenzt. Ohne aktive Sync-Gruppe findet keinerlei Netzwerkverkehr statt; mit aktiver Sync-Gruppe werden ausschließlich vorab Ende-zu-Ende-verschlüsselte Pakete per TLS 1.3 an deinen eigenen, selbst gehosteten Server übertragen.</li>
+          <li><strong>Netzwerk nur beim optionalen Familien-Sync:</strong> Die Android-Berechtigungen <code>INTERNET</code> sowie ab Android 17 <code>ACCESS_LOCAL_NETWORK</code> sind technisch strikt auf den standardmäßig deaktivierten Opt-in-Adapter <code>Familien-Sync</code> begrenzt. Ohne aktive Sync-Gruppe findet keinerlei Netzwerkverkehr statt; mit aktiver Sync-Gruppe werden ausschließlich vorab Ende-zu-Ende-verschlüsselte Pakete per TLS 1.3 (mit optionalem bzw. im Heimnetz verpflichtendem <code>SPKI-SHA256</code>-Pinning) an deinen eigenen, selbst gehosteten Server übertragen.</li>
           <li><strong>Kein Google-Cloud-Backup:</strong> Automatische Android-Cloud-Backups und direkte Geräteübertragungen sind technisch deaktiviert; nutzergesteuerte Backups erfolgen ausschließlich als passwortverschlüsselte lokale Datei (<code>.diabackup</code>).</li>
           <li><strong>Kein Tracking &amp; keine Werbung:</strong> Weder in der App noch auf dieser Webseite werden Analyse-, Werbe- oder Crash-SDKs eingesetzt.</li>
         </ul>
@@ -268,6 +268,16 @@
               begrenzt. Ohne eingerichtete Sync-Gruppe baut DiaRenew keinerlei Netzwerkverbindungen auf; bei
               aktiver Sync-Gruppe erfolgen ausschließlich TLS-1.3-gesicherte, vorab Ende-zu-Ende-verschlüsselte
               Verbindungen zu deinem eigenen, selbst gehosteten Sync-Server.
+            </dd>
+          </div>
+          <div class="perm-item">
+            <dt><code>android.permission.ACCESS_LOCAL_NETWORK</code> (Lokaler Netzwerkzugriff ab Android 17 – nur Heimnetz-/VPN-Sync)</dt>
+            <dd>
+              Optionale Laufzeitberechtigung ab Android 17 (API 37), die ausschließlich angefordert wird, wenn
+              im Opt-in-<em>Familien-Sync</em> der <em>VPN- oder Heimnetz-Modus</em> aktiviert ist (z. B. für
+              Verbindungen zum eigenen Raspberry-Pi-Sync-Server im Heim-WLAN oder per WireGuard). Ohne diesen
+              Modus – sowie im regulären Offline-Betrieb – wird weder lokaler Netzwerkzugriff angefordert noch
+              nach Geräten im Netzwerk gesucht.
             </dd>
           </div>
           <div class="perm-item">

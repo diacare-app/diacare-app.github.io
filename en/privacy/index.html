@@ -47,14 +47,14 @@
       <h1>Privacy Policy</h1>
       <p class="page-meta">
         For the Android app <strong>DiaRenew</strong> (<code>de.diarenew.app</code>) and this informational website ·
-        Last updated: November 29, 2026
+        Last updated: December 1, 2026
       </p>
 
       <aside class="callout callout--ok" aria-labelledby="summary-title">
         <h2 id="summary-title">Privacy at a Glance</h2>
         <ul>
           <li><strong>100% Offline-First:</strong> All data entered in DiaRenew are stored locally on your Android device by default; the app provider operates zero servers or user accounts.</li>
-          <li><strong>Network Only for Opt-In Family Sync:</strong> The Android <code>INTERNET</code> permission is strictly isolated to the opt-in, disabled-by-default <code>Family Sync</code> adapter. Without an active sync group, DiaRenew performs zero network requests; when enabled, only pre-encrypted end-to-end payloads are exchanged over TLS 1.3 with your own self-hosted server.</li>
+          <li><strong>Network Only for Opt-In Family Sync:</strong> The Android permissions <code>INTERNET</code> and—starting on Android 17—<code>ACCESS_LOCAL_NETWORK</code> are strictly isolated to the opt-in, disabled-by-default <code>Family Sync</code> adapter. Without an active sync group, DiaRenew performs zero network requests; when enabled, only pre-encrypted end-to-end payloads are exchanged over TLS 1.3 (with optional or, in LAN/VPN mode, mandatory <code>SPKI-SHA256</code> pinning) with your own self-hosted server.</li>
           <li><strong>No Google Cloud Backup:</strong> Automatic Android cloud backups and device-to-device data extraction are technically disabled; user-initiated backups use password-encrypted local files (<code>.diabackup</code>).</li>
           <li><strong>No Tracking &amp; No Ads:</strong> Neither the app nor this website uses analytics, advertising, or crash-reporting SDKs.</li>
         </ul>
@@ -255,6 +255,15 @@
               Architecturally isolated to the disabled-by-default <code>Family Sync</code> adapter. Without an
               active sync group, DiaRenew opens zero network connections; when enabled, it communicates solely
               over TLS 1.3 with pre-encrypted end-to-end payloads to your own self-hosted sync server.
+            </dd>
+          </div>
+          <div class="perm-item">
+            <dt><code>android.permission.ACCESS_LOCAL_NETWORK</code> (Local Network Access on Android 17+ – LAN/VPN Sync only)</dt>
+            <dd>
+              Optional runtime permission introduced on Android 17 (API 37), requested solely when opt-in
+              <em>Family Sync</em> is used with <em>VPN or home-network mode</em> enabled (for example, to reach
+              your own Raspberry Pi sync server on home Wi-Fi or over WireGuard). Outside this mode—and in default
+              offline operation—local network access is neither requested nor used for network discovery.
             </dd>
           </div>
           <div class="perm-item">

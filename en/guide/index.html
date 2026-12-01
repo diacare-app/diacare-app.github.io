@@ -409,13 +409,18 @@
           <h3>Optional Family Sync (Zero-Knowledge)</h3>
           <p>
             Synchronize multiple smartphones end-to-end encrypted solely through your own self-hosted sync
-            server (<code>TLS 1.3</code>, optional or mandatory in VPN/LAN mode with <code>SPKI-SHA256</code>
-            certificate pinning). Device settings always stay local.
+            server—for example via the native Debian/Raspberry Pi package (<code>.deb</code>, port
+            <code>8443</code>, built-in <code>TLS 1.3</code> with automatic certificate renewal preserving the
+            <code>SPKI-SHA256</code> pin shown by <code>diarenew-sync-server status</code>). Device settings
+            always stay local.
           </p>
           <p>
-            Secondary devices pair via a local <code>.diapair</code> file plus a 5-minute 6-digit one-time PIN
-            (no clipboard). Revoking a device automatically rotates the group key (<code>epoch + 1</code>);
-            <em>Leave sync group</em> or <em>Disconnect locally</em> keeps all local components and history intact.
+            When <em>VPN or home-network mode</em> is enabled, the <code>SPKI-SHA256</code> pin is mandatory;
+            on Android 17+, DiaRenew also requests the local-network runtime permission on demand (if declined,
+            an inline banner links straight to app permission settings). Secondary devices pair via a local
+            <code>.diapair</code> file plus a 5-minute 6-digit one-time PIN (no clipboard). Revoking a device
+            automatically rotates the group key (<code>epoch + 1</code>); <em>Leave sync group</em> or
+            <em>Disconnect locally</em> keeps all local components and history intact.
           </p>
         </div>
       </div>
