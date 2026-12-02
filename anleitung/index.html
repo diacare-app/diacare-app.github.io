@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <title>So funktioniert DiaRenew – Anleitung &amp; Funktionsweise</title>
   <meta name="description" content="Vollständige Funktionsbeschreibung der Android-App DiaRenew: Komponenten, Varianten, Zyklusstart, Einzel- und Sammelwechsel, Erinnerungen, Sammel-Alarme, Historie, verschlüsseltes Backup, optionaler Familien-Sync und Datenlöschung.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -281,7 +282,7 @@
             <li><strong>Erinnerung (Standard 08:00 Uhr):</strong> Sendet am Fälligkeitstag einer Komponente eine normale Android-Benachrichtigung mit dem Standard-Benachrichtigungston deines Smartphones. Wurde die Komponente bereits vor der eingestellten Uhrzeit gewechselt, entfällt die Erinnerung automatisch.</li>
             <li><strong>Sammel-Alarm (Standard 20:00 Uhr):</strong> Prüft ab der Alarmuhrzeit, ob aktive Komponenten heute fällig oder überfällig sind. Sind noch Wechsel offen, plant DiaRenew den Sammel-Alarm als Android-Systemwecker (<code>setAlarmClock</code>) und sichert die Wiedergabe durch einen kurzlebigen Wiedergabedienst ab – damit der Alarm im Vordergrund, im Hintergrund, bei ausgeschaltetem Bildschirm, nach dem Schließen der App über den App-Umschalter, im Lautlos-Modus des Klingeltons und bei aktiviertem Alarm selbst bei abgelehnter Benachrichtigungsberechtigung auf dem Android-Wecker-Kanal ertönt und sich alle <strong>5 bis 60 Minuten</strong> (Standard: 15 Minuten) wiederholt.</li>
             <li><strong>Beenden &amp; Stummschalten des Alarms:</strong> Über die Benachrichtigungs-Aktion <em>„Ton stoppen“</em> (sowie durch Öffnen oder Wegwischen der Benachrichtigung) stoppst du eine laufende 30-Sekunden-Tonwiedergabe sofort; der eingestellte 5–60-Minuten-Wiederholungszyklus läuft jedoch weiter, bis alle fälligen Komponenten bestätigt gewechselt oder deaktiviert wurden.</li>
-            <li><strong>Stumme Unterdrückung bei Partner-Wechsel (Familien-Sync):</strong> Ist eine aktive Sync-Gruppe eingerichtet, prüft DiaRenew vor jeder Erinnerung und jeder Alarm-Auslösung kurzzeitig über den Server (höchstens 1,8 s Wartezeit, Fail-Safe-Open), ob ein gekoppeltes Familiengerät die fällige Komponente bereits gewechselt hat. Falls ja, entfallen Meldung und Alarmton automatisch und lautlos.</li>
+            <li><strong>Stumme Unterdrückung &amp; Hintergrund-Sync (Familien-Sync):</strong> Ist eine aktive Sync-Gruppe eingerichtet, gleicht DiaRenew Fachdaten automatisch alle <strong>15 Minuten</strong> still im Hintergrund (<code>JobScheduler</code>) ab und prüft zusätzlich unmittelbar vor jeder Erinnerung und jeder Alarm-Auslösung kurzzeitig über den Server (höchstens 1,8 s Wartezeit, Fail-Safe-Open), ob ein gekoppeltes Familiengerät die fällige Komponente bereits gewechselt hat. Falls ja, entfallen Meldung und Alarmton automatisch und lautlos.</li>
             <li><strong>Hörbarer Alarmton &amp; Vibration:</strong> Unter <em>Alarm → Alarmton</em> wählst du zwischen drei eingebauten Tönen – <em>Kritischer Sicherheits-Alarm</em> (Standard: spielt bis zu 30 Sekunden in Schleife über den Android-Wecker-Kanal, hebt die Wecker-Lautstärke während der Wiedergabe temporär auf 100 % an und stellt danach den Ausgangswert wieder her), <em>Sicherheits-Alarm</em> und <em>Klassischer Weckalarm</em> – oder über <em>Eigener Alarmton</em> einem Alarmton aus deinen Geräteeinstellungen (alle Optionen mit direkter 10-Sekunden-Vorschau) sowie optionaler Vibration. Sicherheits-Alarme haben bewusst keine Lautlos-Option und durchbrechen keinen aktivierten <em>Nicht stören</em>-Modus.</li>
             <li><strong>Neustart-, Zeitzonen- &amp; Systemschutz:</strong> Nach einem Smartphone-Neustart, App-Update, einer Zeitzonen- oder Uhrzeitänderung sowie bei Änderungen der Alarmberechtigung plant DiaRenew alle ausstehenden Erinnerungen und Alarme selbstständig neu; normales Wegwischen der App beendet geplante Alarme nicht (nur ein manuelles <em>„Beenden erzwingen“</em> in den Android-Systemeinstellungen stoppt Alarme bis zum nächsten App-Start). Fehlt eine Benachrichtigungs- oder Exakt-Alarm-Berechtigung, zeigt die App ein Hinweisbanner mit Direktlink in die Systemeinstellungen.</li>
           </ul>
@@ -376,7 +377,7 @@
             <li><strong>Daten &amp; Sicherung:</strong> Passwortverschlüsseltes lokales Backup (<code>.diabackup</code>) erstellen, prüfen und wiederherstellen.</li>
             <li><strong>Familien-Sync:</strong> Optionaler, Ende-zu-Ende-verschlüsselter Abgleich über deinen eigenen Sync-Server.</li>
             <li><strong>Über DiaRenew:</strong> Zeigt die installierte App-Version, den Datenschutzhinweis sowie den Hinweis zur Zweckbestimmung.</li>
-            <li><strong>Alle lokalen Daten löschen:</strong> Beendet nach ausdrücklicher Bestätigung aktive Tonvorschauen und Alarmwiedergaben, entfernt Benachrichtigungen und Kanäle, bricht Erinnerungen und Alarme ab, leert alle lokalen Datenbanktabellen inklusive <code>PRAGMA secure_delete = ON</code>, vernichtet alle lokalen Sync-Schlüssel im Android Keystore und kehrt zur Willkommensansicht zurück.</li>
+            <li><strong>Alle lokalen Daten löschen:</strong> Beendet nach ausdrücklicher Bestätigung aktive Tonvorschauen, Alarmwiedergaben sowie den periodischen 15-Minuten-Hintergrund-Sync-Job, entfernt Benachrichtigungen und Kanäle, bricht Erinnerungen und Alarme ab, leert alle 12 lokalen Datenbanktabellen inklusive <code>PRAGMA secure_delete = ON</code>, vernichtet sowohl den Datenbank-At-Rest-Schlüssel als auch alle Sync-Schlüssel unwiderruflich im Android Keystore und kehrt zur Willkommensansicht zurück.</li>
           </ul>
         </div>
 
@@ -403,8 +404,8 @@
           <h3>Daten &amp; Sicherung (<code>.diabackup</code>)</h3>
           <p>
             Erstelle eine passwortverschlüsselte Sicherungsdatei (12–128 Zeichen, <code>PBKDF2-HMAC-SHA256</code>
-            + <code>AES-256-GCM</code>) für alle Komponenten, Varianten und Historieneinträge – ohne
-            Geräteeinstellungen.
+            + <code>AES-256-GCM</code>, max. <code>16 MB</code>, Passwortpuffer werden im RAM direkt genullt) für
+            alle Komponenten, Varianten und Historieneinträge – ohne Geräteeinstellungen.
           </p>
           <p>
             Vor dem Einspielen entschlüsselt DiaRenew die Datei in eine <strong>Geprüfte Vorschau</strong> mit
@@ -418,17 +419,23 @@
           <p>
             Verbinde mehrere Smartphones Ende-zu-Ende-verschlüsselt ausschließlich über deinen eigenen
             selbst gehosteten Sync-Server – z. B. per nativem Debian-/Raspberry-Pi-Paket (<code>.deb</code>,
-            Port <code>8443</code>, integriertes <code>TLS 1.3</code> mit automatischer Zertifikatspflege bei
-            stabilem <code>SPKI-SHA256</code>-Pin unter <code>diarenew-sync-server status</code>).
+            Dual-Stack <code>[::]:8443</code>, integriertes <code>TLS 1.3</code> mit automatischer
+            Zertifikatspflege bei stabilem <code>SPKI-SHA256</code>-Pin unter
+            <code>diarenew-sync-server status</code>, Standard-Quota <code>DIASYNC_MAX_GROUPS=1</code> und
+            optionalem <code>Setup-Token</code>). Der Server lässt sich im Heim-WLAN/WireGuard-VPN oder per
+            öffentlicher HTTPS-/DynDNS-Adresse mit optionalem <code>SPKI-SHA256</code>-Pinning nutzen;
             Geräteeinstellungen bleiben immer lokal.
           </p>
           <p>
-            Im <em>VPN- oder Heimnetz-Modus</em> ist der <code>SPKI-SHA256</code>-Pin verpflichtend; ab
-            Android 17 fragt DiaRenew dabei einmalig die lokale Netzwerkberechtigung an (bei Ablehnung öffnet
-            ein Hinweisbanner direkt die App-Berechtigungseinstellungen). Zweitgeräte koppeln über eine lokale
-            <code>.diapair</code>-Datei plus 5 Minuten gültigem 6-Ziffern-Einmal-PIN (ohne Zwischenablage);
-            ein Widerruf rotiert automatisch den Gruppenschlüssel (<code>Schlüsselepoche + 1</code>), während
-            <em>Sync-Gruppe verlassen</em> bzw. <em>Nur lokal trennen</em> alle lokalen Fachdaten erhält.
+            Im <em>VPN- oder Heimnetz-Modus</em> ist der <code>SPKI-SHA256</code>-Pin verpflichtend und Android 17+
+            fragt bei Bedarf die lokale Netzwerkberechtigung an (bei Ablehnung öffnet ein Hinweisbanner direkt die
+            App-Einstellungen). Zweitgeräte koppeln wahlweise direkt vor Ort per <strong>QR-Code anzeigen</strong>
+            und integriertem Offline-Scanner (<strong>QR-Code scannen</strong> mit optionaler
+            <code>CAMERA</code>-Berechtigung) oder aus der Ferne per <code>.diapair</code>-Datei – jeweils mit
+            einem 5 Minuten gültigen 6-Ziffern-Einmal-PIN (ohne Zwischenablage). Bei aktiver Gruppe gleicht
+            DiaRenew automatisch alle 15 Minuten still im Hintergrund ab; Member-Key-Binding schützt die
+            Schlüsselverteilung, ein Widerruf rotiert den Gruppenschlüssel (<code>Schlüsselepoche + 1</code>),
+            und <em>Sync-Gruppe verlassen</em> bzw. <em>Nur lokal trennen</em> erhält alle lokalen Fachdaten.
           </p>
         </div>
       </div>
@@ -462,10 +469,10 @@
                 height="1720"
                 loading="lazy"
                 decoding="async"
-                alt="Unterseite Familien-Sync mit aktiver Sync-Gruppe, gekoppelten Geräten, Widerrufen und Einmal-PIN-Box">
+                alt="Unterseite Familien-Sync mit aktiver Sync-Gruppe, gekoppelten Geräten, QR-Code anzeigen, Kopplungs-QR-Code und Einmal-PIN-Box">
             </picture>
           </div>
-          <figcaption class="phone-caption">„Familien-Sync“: aktive Sync-Gruppe, gekoppelte Geräte und Einmal-PIN für Zweitgeräte</figcaption>
+          <figcaption class="phone-caption">„Familien-Sync“: aktive Sync-Gruppe, Vor-Ort-QR-Code, <code>.diapair</code>-Export und Einmal-PIN</figcaption>
         </figure>
       </div>
     </section>

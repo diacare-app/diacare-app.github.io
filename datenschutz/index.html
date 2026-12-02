@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Datenschutzerklärung – DiaRenew</title>
   <meta name="description" content="Datenschutzerklärung für die Android-App DiaRenew (de.diarenew.app) und diese Informationswebseite gemäß DSGVO und TDDDG.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -47,14 +48,14 @@
       <h1>Datenschutzerklärung</h1>
       <p class="page-meta">
         Für die Android-App <strong>DiaRenew</strong> (<code>de.diarenew.app</code>) und diese Informationswebseite ·
-        Stand: 1. Dezember 2026
+        Stand: 2. Dezember 2026
       </p>
 
       <aside class="callout callout--ok" aria-labelledby="summary-title">
         <h2 id="summary-title">Datenschutz auf einen Blick</h2>
         <ul>
           <li><strong>100 % Offline-First:</strong> Alle in DiaRenew eingegebenen Daten werden standardmäßig ausschließlich lokal auf deinem Android-Gerät gespeichert; der App-Anbieter betreibt keinerlei eigene Server oder Konten.</li>
-          <li><strong>Netzwerk nur beim optionalen Familien-Sync:</strong> Die Android-Berechtigungen <code>INTERNET</code> sowie ab Android 17 <code>ACCESS_LOCAL_NETWORK</code> sind technisch strikt auf den standardmäßig deaktivierten Opt-in-Adapter <code>Familien-Sync</code> begrenzt. Ohne aktive Sync-Gruppe findet keinerlei Netzwerkverkehr statt; mit aktiver Sync-Gruppe werden ausschließlich vorab Ende-zu-Ende-verschlüsselte Pakete per TLS 1.3 (mit optionalem bzw. im Heimnetz verpflichtendem <code>SPKI-SHA256</code>-Pinning) an deinen eigenen, selbst gehosteten Server übertragen.</li>
+          <li><strong>Netzwerk &amp; Kamera nur bei ausdrücklichem Opt-in:</strong> Die Android-Berechtigungen <code>INTERNET</code> sowie ab Android 17 <code>ACCESS_LOCAL_NETWORK</code> sind technisch strikt auf den standardmäßig deaktivierten Opt-in-Adapter <code>Familien-Sync</code> begrenzt; <code>CAMERA</code> wird ausschließlich optional beim Aktivieren von <em>QR-Code scannen</em> abgefragt, ohne Bilder zu speichern oder hochzuladen. Ohne aktive Sync-Gruppe findet keinerlei Netzwerkverkehr statt; mit aktiver Sync-Gruppe werden ausschließlich vorab Ende-zu-Ende-verschlüsselte Pakete per TLS 1.3 (mit optionalem bzw. im Heimnetz verpflichtendem <code>SPKI-SHA256</code>-Pinning) an deinen eigenen, selbst gehosteten Server übertragen.</li>
           <li><strong>Kein Google-Cloud-Backup:</strong> Automatische Android-Cloud-Backups und direkte Geräteübertragungen sind technisch deaktiviert; nutzergesteuerte Backups erfolgen ausschließlich als passwortverschlüsselte lokale Datei (<code>.diabackup</code>).</li>
           <li><strong>Kein Tracking &amp; keine Werbung:</strong> Weder in der App noch auf dieser Webseite werden Analyse-, Werbe- oder Crash-SDKs eingesetzt.</li>
         </ul>
@@ -148,9 +149,14 @@
             Selbst gewählte Server-Adresse (HTTPS), Gruppen-Kennung, aktuelle Schlüsselepoche, optionales
             <code>SPKI-SHA256</code>-Zertifikat-Pin, lokaler Sync-Basis- und Laufzeitstatus
             (<code>sync_group_state</code>, <code>sync_runtime_state</code>, <code>sync_baseline_state</code>,
-            <code>sync_epoch_keys</code>, <code>sync_cached_devices</code>) sowie kryptografische Schlüssel im
-            hardwaregestützten <code>AndroidKeyStore</code> (<code>ECDSA P-256</code>-Geräteschlüsselpaar und
-            lokaler <code>AES-256-GCM</code>-Wrapping-Key).
+            <code>sync_epoch_keys</code>, sowie lokal gepinnte Mitgliederschlüssel in
+            <code>sync_cached_devices</code> via <code>DIASYNC-MEMBER-BINDING-V1</code>) sowie kryptografische
+            Schlüssel im hardwaregestützten <code>AndroidKeyStore</code> (<code>StrongBox</code> mit
+            Hardware-TEE-Fallback: <code>ECDSA P-256</code>-Geräteschlüsselpaar, <code>ECDH P-256</code>-Agreement-Schlüssel,
+            lokaler <code>AES-256-GCM</code>-Sync-Wrapping-Key sowie Room-At-Rest-Schlüssel
+            <code>diarenew_room_at_rest_aes_v1</code>). Ein optionales <code>Setup-Token</code>
+            (<code>X-DiaSync-Setup-Token</code>) und gescannte QR-Kopplungsdaten werden ausschließlich flüchtig
+            im Arbeitsspeicher verarbeitet und nach Gebrauch sofort genullt.
           </li>
         </ul>
         <p>
@@ -177,8 +183,13 @@
 
         <h3>3.2 Speicherort, verschlüsselte Sicherung, optionaler Familien-Sync &amp; Netzwerksicherheit</h3>
         <p>
-          Sämtliche App-Daten werden in einer lokalen SQLite-/Room-Datenbank (<code>DiaRenewDatabase</code>)
-          im geschützten privaten App-Speicher von Android abgelegt. Andere Apps können ohne Systemrechte nicht
+          Sämtliche App-Daten werden in einer lokalen SQLite-/Room-Datenbank (<code>DiaRenewDatabase</code>,
+          Schema v14) im geschützten privaten App-Speicher von Android abgelegt; alle 9 sensiblen Textspalten
+          (darunter Komponenten-/Variantennamen, eigene Gründe, benutzerdefinierte Tontitel, Gerätekürzel und
+          Sync-Snapshots) werden zusätzlich spaltenweise mit <code>AES-256-GCM</code> (<code>ENC1:</code>,
+          Schlüssel <code>diarenew_room_at_rest_aes_v1</code> im <code>AndroidKeyStore</code>, StrongBox mit
+          TEE-Fallback) verschlüsselt und nach destruktiven Mutationen mittels
+          <code>PRAGMA wal_checkpoint(TRUNCATE)</code> bereinigt. Andere Apps können ohne Systemrechte nicht
           auf diesen Speicherbereich zugreifen. Benötigte Schriftarten (Roboto) und Standard-Alarmtöne sind
           vollständig in der App gebündelt und werden nicht über das Internet nachgeladen.
         </p>
@@ -187,24 +198,30 @@
             <strong>Nutzergesteuertes verschlüsseltes Datei-Backup (<code>Daten &amp; Sicherung</code>):</strong>
             Du kannst deine Fachdaten (Komponenten, Varianten und Historie – ohne Geräteeinstellungen) über
             Androids Storage Access Framework (SAF, ohne pauschale Speicherberechtigung) als unkomprimierte,
-            passwortverschlüsselte <code>.diabackup</code>-Datei (<code>DIABKP01</code>,
+            passwortverschlüsselte <code>.diabackup</code>-Datei (<code>DIABKP01</code>, max. <code>16 MB</code>,
             <code>PBKDF2-HMAC-SHA256</code> mit mindestens 600.000 Iterationen, <code>HKDF-SHA256</code> und
             <code>AES-256-GCM</code>) lokal sichern und vor dem Wiederherstellen (Zusammenführen oder Ersetzen)
-            prüfen. Das Passwort wird weder gespeichert noch übertragen.
+            prüfen. Passwort-<code>CharArray</code>s werden direkt im Arbeitsspeicher genullt und weder
+            gespeichert noch übertragen.
           </li>
           <li>
             <strong>Optionaler selbst gehosteter Zero-Knowledge Familien-Sync:</strong> Nur wenn du unter
             <em>Einstellungen → App → Familien-Sync</em> ausdrücklich eine Sync-Gruppe einrichtest oder ihr
             beitrittst, verbindet sich die App ausschließlich über <code>TLS 1.3</code> (ohne Weiterleitungen;
-            optional bzw. im VPN-/Heimnetz-Modus verpflichtend mit festem <code>SPKI-SHA256</code>-Pin) mit
-            dem von dir selbst betriebenen und verantworteten Sync-Server. Fachdaten und Gerätekürzel verlassen
-            das Gerät ausschließlich vorab Ende-zu-Ende-verschlüsselt (<code>AES-256-GCM</code>,
-            Zero-Knowledge); der Server sieht nur Chiffretexte, technische Paket-Metadaten (Gruppen-ID,
-            Epoche, Sequenz) und öffentliche <code>P-256</code>-Geräteschlüssel. Zweitgeräte koppeln per
-            lokaler <code>.diapair</code>-Datei plus 6-stelligem Einmal-PIN (ohne Zwischenablage); beim Widerruf
-            eines Geräts rotiert der Gruppenschlüssel automatisch (<code>Schlüsselepoche + 1</code>). Vor
-            Erinnerungen und Sammel-Alarmen prüft ein auf <code>1,8 s</code> Wartezeit (max. <code>5,0 s</code>
-            Nachlauf) begrenzter Pull, ob ein Partner den Wechsel bereits erledigt hat.
+            optional auch bei öffentlichen HTTPS-Adressen bzw. im VPN-/Heimnetz-Modus verpflichtend mit festem
+            <code>SPKI-SHA256</code>-Pin) mit dem von dir selbst betriebenen und verantworteten Sync-Server
+            (Standard-Quota <code>DIASYNC_MAX_GROUPS=1</code>). Fachdaten und Gerätekürzel verlassen das Gerät
+            ausschließlich vorab Ende-zu-Ende-verschlüsselt (<code>AES-256-GCM</code>, Zero-Knowledge); der
+            Server sieht nur Chiffretexte, technische Paket-Metadaten (Gruppen-ID, Epoche, Sequenz) und
+            öffentliche <code>P-256</code>-Geräteschlüssel. Zweitgeräte koppeln wahlweise vor Ort per
+            QR-Code (<code>DIAPAIR-V1</code> bis <code>2.048 Bytes</code>, lokale Offline-Auswertung über
+            <code>CameraX</code>/<code>ZXing</code> ohne Frame-Speicherung) oder per lokaler
+            <code>.diapair</code>-Datei – jeweils plus 5 Minuten gültigem 6-stelligem Einmal-PIN (ohne
+            Zwischenablage); beim Widerruf eines Geräts rotiert der Gruppenschlüssel automatisch
+            (<code>Schlüsselepoche + 1</code> inkl. <code>DIASYNC-MEMBER-BINDING-V1</code>). Bei aktiver Gruppe
+            gleicht DiaRenew automatisch alle 15 Minuten still im Hintergrund (<code>BackgroundSyncJobService</code>,
+            max. <code>5 s</code>) sowie vor Erinnerungen und Sammel-Alarmen (<code>1,8 s</code> Wartezeit,
+            max. <code>5,0 s</code> Nachlauf) ab, ob ein Partner den Wechsel bereits erledigt hat.
           </li>
           <li>
             <strong>Kein unverschlüsselter Datenverkehr &amp; kein Cloud-Backup:</strong>
@@ -216,9 +233,10 @@
           <li>
             <strong>Schutz vor App-Vorschauen, Screenshots &amp; Überlagerungen:</strong> DiaRenew deaktiviert
             Vorschaubilder im App-Umschalter (<code>setRecentsScreenshotEnabled(false)</code>), erzwingt auf
-            sensiblen Backup- und Sync-Ansichten/-Dialogen <code>FLAG_SECURE</code> und blendet fremde
-            Nicht-System-Überlagerungsfenster sowie verdeckte Berührungen aus
-            (<code>setHideOverlayWindows(true)</code>, <code>filterTouchesWhenObscured</code>).
+            sensiblen Backup-, Sync- und Scanner-Ansichten/-Dialogen <code>FLAG_SECURE</code>, deaktiviert
+            Autokorrektur auf sensiblen Eingabefeldern und blendet fremde Nicht-System-Überlagerungsfenster
+            sowie verdeckte Berührungen aus (<code>setHideOverlayWindows(true)</code>,
+            <code>filterTouchesWhenObscured</code>).
           </li>
         </ul>
 
@@ -230,20 +248,22 @@
         <ul>
           <li>
             <strong>Komplettlöschung in der App:</strong> Über <em>Einstellungen → App → Alle lokalen Daten löschen</em>
-            werden nach deiner ausdrücklichen Bestätigung aktive Tonvorschauen sowie eine laufende
-            Alarmtonwiedergabe sofort gestoppt, geplante Erinnerungen und Alarme abgebrochen, aktive
-            Benachrichtigungen einschließlich sämtlicher App-eigenen Benachrichtigungskanäle
-            (<code>diarenew_*</code>) gelöscht, alle 12 Datenbanktabellen mit aktivem
-            <code>PRAGMA secure_delete = ON</code> geleert (<code>PRAGMA wal_checkpoint(TRUNCATE)</code> und
-            <code>VACUUM</code>) sowie sämtliche lokalen Sync-Schlüssel im <code>AndroidKeyStore</code>
-            unwiderruflich vernichtet (Crypto-Shredding); anschließend kehrt die App zur Willkommensansicht
-            zurück.
+            werden nach deiner ausdrücklichen Bestätigung aktive Tonvorschauen, eine laufende Alarmtonwiedergabe
+            sowie der periodische 15-Minuten-Hintergrund-Sync-Job sofort gestoppt, geplante Erinnerungen und
+            Alarme abgebrochen, aktive Benachrichtigungen einschließlich sämtlicher App-eigenen
+            Benachrichtigungskanäle (<code>diarenew_*</code>) gelöscht, alle 12 Datenbanktabellen mit aktivem
+            <code>PRAGMA secure_delete = ON</code> geleert (<code>PRAGMA wal_checkpoint(TRUNCATE)</code> vor
+            und nach <code>VACUUM</code>) sowie sowohl alle lokalen Sync-Schlüssel als auch der
+            Room-At-Rest-Datenbankschlüssel im <code>AndroidKeyStore</code> unwiderruflich vernichtet
+            (Crypto-Shredding); anschließend kehrt die App zur Willkommensansicht zurück.
           </li>
           <li>
             <strong>Sync-Verbindung beenden (<em>Sync-Gruppe verlassen</em> / <em>Nur lokal trennen</em>):</strong>
-            Entfernt gezielt die lokalen Sync-Zugangsdaten, Sync-Zustandstabellen und Keystore-Schlüssel auf
-            diesem Smartphone, während deine lokalen Komponenten, Varianten und die Historie vollständig
-            erhalten bleiben.
+            Beendet den periodischen 15-Minuten-Hintergrund-Sync-Job und entfernt gezielt die lokalen
+            Sync-Zugangsdaten, Sync-Zustandstabellen und Keystore-Sync-Schlüssel auf diesem Smartphone, während
+            deine lokalen Komponenten, Varianten und die Historie vollständig erhalten bleiben. Verlässt oder
+            widerruft das letzte verbleibende Gerät die Gruppe, bereinigt der Server die verwaiste
+            <code>0</code>-Mitglieder-Gruppe automatisch vollständig.
           </li>
           <li>
             <strong>Über Android-Systemeinstellungen oder Deinstallation:</strong> Unter <em>Apps → DiaRenew →
@@ -281,6 +301,18 @@
             </dd>
           </div>
           <div class="perm-item">
+            <dt><code>android.permission.CAMERA</code> (Kamera – nur optionaler lokaler QR-Scan im Familien-Sync)</dt>
+            <dd>
+              Optionale Laufzeitberechtigung (Hardware mit <code>required="false"</code>, ohne
+              <code>RECORD_AUDIO</code>), die ausschließlich dann angefragt wird, wenn du beim Beitreten zu einer
+              Sync-Gruppe auf <em>QR-Code scannen</em> tippst. Kamerabilder werden ausschließlich flüchtig in
+              Echtzeit im Arbeitsspeicher auf den <code>DIAPAIR-V1</code>-Kopplungs-QR-Code ausgewertet und
+              anschließend sofort freigegeben/genullt – es erfolgt keinerlei Speicherung von Fotos, Videos oder
+              Frames und keine Übertragung von Bilddaten. Ohne Kamera-Berechtigung bleibt der manuelle Beitritt
+              per <code>.diapair</code>-Datei sowie der gesamte Offline-Betrieb uneingeschränkt nutzbar.
+            </dd>
+          </div>
+          <div class="perm-item">
             <dt><code>android.permission.POST_NOTIFICATIONS</code> (Benachrichtigungen)</dt>
             <dd>
               Anzeige sichtbarer lokaler Fälligkeitserinnerungen und Sammel-Alarme am konfigurierten Zeitpunkt
@@ -303,10 +335,12 @@
             <dt><code>android.permission.RECEIVE_BOOT_COMPLETED</code> (Systemereignisse zur Neuplanung)</dt>
             <dd>
               Wiederherstellung geplanter lokaler Erinnerungen und Alarme über einen nicht nach außen
-              exportierten Empfänger nach einem Geräteneustart (<code>BOOT_COMPLETED</code>), einem App-Update
-              (<code>MY_PACKAGE_REPLACED</code>), einer Änderung der Alarmberechtigung
-              (<code>SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED</code>) sowie nach einer Änderung der
-              Zeitzone (<code>TIMEZONE_CHANGED</code>) oder Systemuhrzeit (<code>TIME_SET</code>).
+              exportierten Empfänger (sowie bei aktiver Sync-Gruppe Neuplanung des 15-Minuten-Hintergrund-Sync-Jobs
+              via <code>JobScheduler</code>/<code>BIND_JOB_SERVICE</code>) nach einem Geräteneustart
+              (<code>BOOT_COMPLETED</code>), einem App-Update (<code>MY_PACKAGE_REPLACED</code>), einer Änderung
+              der Alarmberechtigung (<code>SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED</code>) sowie nach
+              einer Änderung der Zeitzone (<code>TIMEZONE_CHANGED</code>) oder Systemuhrzeit
+              (<code>TIME_SET</code>).
             </dd>
           </div>
           <div class="perm-item">

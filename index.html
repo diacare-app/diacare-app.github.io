@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <title>DiaRenew – Deine Komponenten. Dein Rhythmus.</title>
   <meta name="description" content="DiaRenew ist eine Offline-First-Android-App zur Organisation von Komponentenwechseln für Insulinpumpen und CGM-Systeme – mit verschlüsseltem lokalem Backup und optionalem Zero-Knowledge Familien-Sync auf eigenem Server.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -139,7 +140,8 @@
       <h2 id="features-title">Funktionen der App im Detail</h2>
       <p class="section-intro">
         Alle Komponenten, Varianten, Erinnerungszeiten und Töne werden direkt auf deinem Smartphone
-        konfiguriert und lokal in einer geschützten Datenbank gespeichert.
+        konfiguriert und lokal in einer Room-Datenbank gespeichert, deren sensible Felder über den
+        Android Keystore (<code>AES-256-GCM</code>) verschlüsselt sind.
       </p>
 
       <div class="feature-grid">
@@ -244,8 +246,9 @@
             <h3>Offline-First &amp; Lokale Datenkontrolle</h3>
             <p>
               Standardmäßig 100 % offline ohne Konto, Hersteller-Cloud oder Netzwerkverkehr (Internet-Zugriff
-              nur nach aktiver Einrichtung des eigenen Familien-Syncs). Über „Alle lokalen Daten löschen“
-              werden sämtliche Einträge und Sync-Schlüssel vollständig entfernt.
+              nur nach aktiver Einrichtung des eigenen Familien-Syncs; optionale Kamera-Berechtigung nur für
+              lokalen QR-Code-Scan). Über „Alle lokalen Daten löschen“ werden sämtliche Einträge, der
+              Datenbank-Schlüssel sowie Sync-Schlüssel unwiderruflich entfernt.
             </p>
           </div>
         </article>
@@ -281,9 +284,12 @@
             <h3>Optionaler Zero-Knowledge Familien-Sync</h3>
             <p>
               Synchronisiere Fachdaten Ende-zu-Ende-verschlüsselt ausschließlich über deinen eigenen
-              Sync-Server (z. B. als natives Debian-/Raspberry-Pi-Paket mit integriertem TLS 1.3) – mit
-              Geräte-Kopplung per .diapair &amp; 6-Ziffern-PIN, Schlüsselrotation beim Widerruf sowie stummer
-              Unterdrückung bereits erledigter Partner-Wechsel vor Erinnerung &amp; Alarm.
+              Sync-Server (z. B. als natives Debian-/Raspberry-Pi-Paket mit integriertem TLS 1.3 und
+              Dual-Stack auf Port <code>8443</code>, per Heimnetz/VPN oder öffentlichem HTTPS mit
+              <code>SPKI-SHA256</code>-Pinning) – mit Vor-Ort-Kopplung per QR-Code und Offline-Kamera-Scanner
+              oder per <code>.diapair</code> &amp; 6-Ziffern-PIN, kryptographischem Member-Key-Binding,
+              stillem 15-Minuten-Hintergrundabgleich sowie stummer Unterdrückung bereits erledigter
+              Partner-Wechsel vor Erinnerung &amp; Alarm.
             </p>
           </div>
         </article>

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <title>DiaRenew – Your Components. Your Rhythm.</title>
   <meta name="description" content="DiaRenew is an offline-first Android app for organizing replacement cycles of insulin pump and CGM consumables – with encrypted local backups and optional zero-knowledge Family Sync on your own server.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -137,7 +138,8 @@
       <h2 id="features-title">Key Capabilities</h2>
       <p class="section-intro">
         Every component, variant, schedule, and tone is configured directly on your device and stored locally
-        in a private database.
+        in a Room database whose sensitive fields are encrypted via the Android Keystore
+        (<code>AES-256-GCM</code>).
       </p>
 
       <div class="feature-grid">
@@ -241,8 +243,9 @@
             <h3>Offline-First &amp; Local Data Control</h3>
             <p>
               100% offline by default with no account, provider cloud, or network traffic (internet access is
-              used solely after explicitly configuring your own Family Sync). Use “Delete all local data” in
-              Settings anytime to erase all entries and local sync keys.
+              used solely after explicitly configuring your own Family Sync; optional camera permission is used
+              only for local QR-code scanning). Use “Delete all local data” in Settings anytime to erase all
+              entries, the database encryption key, and local sync keys.
             </p>
           </div>
         </article>
@@ -277,9 +280,11 @@
             <h3>Optional Zero-Knowledge Family Sync</h3>
             <p>
               Synchronize consumable data end-to-end encrypted exclusively via your own sync server (such as the
-              native Debian/Raspberry Pi package with built-in TLS 1.3)—featuring .diapair + 6-digit one-time PIN
-              pairing, key rotation on revocation, and silent suppression of partner-completed replacements before
-              reminders and alarms.
+              native Debian/Raspberry Pi package with built-in TLS 1.3 and dual-stack port <code>8443</code>,
+              via LAN/VPN or public HTTPS with <code>SPKI-SHA256</code> pinning)—featuring on-site QR-code
+              pairing with an offline camera scanner or <code>.diapair</code> + 6-digit one-time PIN,
+              cryptographic member key binding, silent 15-minute background sync, key rotation on revocation,
+              and silent suppression of partner-completed replacements before reminders and alarms.
             </p>
           </div>
         </article>

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Privacy Policy – DiaRenew</title>
   <meta name="description" content="Privacy Policy for the DiaRenew Android app (de.diarenew.app) and this informational website under GDPR and German TDDDG.">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
@@ -47,14 +48,14 @@
       <h1>Privacy Policy</h1>
       <p class="page-meta">
         For the Android app <strong>DiaRenew</strong> (<code>de.diarenew.app</code>) and this informational website ·
-        Last updated: December 1, 2026
+        Last updated: December 2, 2026
       </p>
 
       <aside class="callout callout--ok" aria-labelledby="summary-title">
         <h2 id="summary-title">Privacy at a Glance</h2>
         <ul>
           <li><strong>100% Offline-First:</strong> All data entered in DiaRenew are stored locally on your Android device by default; the app provider operates zero servers or user accounts.</li>
-          <li><strong>Network Only for Opt-In Family Sync:</strong> The Android permissions <code>INTERNET</code> and—starting on Android 17—<code>ACCESS_LOCAL_NETWORK</code> are strictly isolated to the opt-in, disabled-by-default <code>Family Sync</code> adapter. Without an active sync group, DiaRenew performs zero network requests; when enabled, only pre-encrypted end-to-end payloads are exchanged over TLS 1.3 (with optional or, in LAN/VPN mode, mandatory <code>SPKI-SHA256</code> pinning) with your own self-hosted server.</li>
+          <li><strong>Network &amp; Camera Strictly Opt-In:</strong> The Android permissions <code>INTERNET</code> and—starting on Android 17—<code>ACCESS_LOCAL_NETWORK</code> are strictly isolated to the opt-in, disabled-by-default <code>Family Sync</code> adapter; <code>CAMERA</code> is requested solely on demand when tapping <em>Scan QR code</em>, without saving or uploading any images. Without an active sync group, DiaRenew performs zero network requests; when enabled, only pre-encrypted end-to-end payloads are exchanged over TLS 1.3 (with optional or, in LAN/VPN mode, mandatory <code>SPKI-SHA256</code> pinning) with your own self-hosted server.</li>
           <li><strong>No Google Cloud Backup:</strong> Automatic Android cloud backups and device-to-device data extraction are technically disabled; user-initiated backups use password-encrypted local files (<code>.diabackup</code>).</li>
           <li><strong>No Tracking &amp; No Ads:</strong> Neither the app nor this website uses analytics, advertising, or crash-reporting SDKs.</li>
         </ul>
@@ -145,9 +146,14 @@
             server URL (HTTPS), group identifier, current key epoch, optional <code>SPKI-SHA256</code>
             certificate pin, local sync baseline and runtime metadata (<code>sync_group_state</code>,
             <code>sync_runtime_state</code>, <code>sync_baseline_state</code>, <code>sync_epoch_keys</code>,
-            <code>sync_cached_devices</code>), and hardware-backed cryptographic keys inside the
-            <code>AndroidKeyStore</code> (<code>ECDSA P-256</code> device key pair and local
-            <code>AES-256-GCM</code> wrapping key).
+            and locally pinned member public keys in <code>sync_cached_devices</code> via
+            <code>DIASYNC-MEMBER-BINDING-V1</code>), plus hardware-backed cryptographic keys inside the
+            <code>AndroidKeyStore</code> (<code>StrongBox</code> with hardware TEE fallback:
+            <code>ECDSA P-256</code> device key pair, <code>ECDH P-256</code> agreement key, local
+            <code>AES-256-GCM</code> sync wrapping key, and the Room at-rest key
+            <code>diarenew_room_at_rest_aes_v1</code>). An optional <code>Setup token</code>
+            (<code>X-DiaSync-Setup-Token</code>) and scanned QR pairing payloads are processed strictly in
+            volatile RAM and zeroed immediately after use.
           </li>
         </ul>
         <p>
@@ -172,32 +178,42 @@
 
         <h3>3.2 Storage Location, Encrypted Backup, Optional Family Sync &amp; Network Safeguards</h3>
         <p>
-          All app data are stored in a local SQLite/Room database (<code>DiaRenewDatabase</code>) inside
-          Android's private, sandboxed internal app storage, which is isolated from other apps. Required
-          fonts (Roboto) and default alarm tones are bundled directly in the app without network requests.
+          All app data are stored in a local SQLite/Room database (<code>DiaRenewDatabase</code>, schema v14)
+          inside Android's private, sandboxed internal app storage, which is isolated from other apps. All 9
+          sensitive text columns (including component and variant names, custom reasons, custom alarm tone
+          titles, device labels, and sync snapshots) are additionally encrypted column-by-column using
+          <code>AES-256-GCM</code> (<code>ENC1:</code>, key <code>diarenew_room_at_rest_aes_v1</code> in
+          <code>AndroidKeyStore</code>, StrongBox with TEE fallback) and cleaned via
+          <code>PRAGMA wal_checkpoint(TRUNCATE)</code> after destructive mutations. Required fonts (Roboto) and
+          default alarm tones are bundled directly in the app without network requests.
         </p>
         <ul>
           <li>
             <strong>User-Controlled Encrypted File Backup (<code>Data &amp; Backup</code>):</strong> You can
             export your consumable data (components, variants, and history—excluding device preferences) via
             Android’s Storage Access Framework (SAF, without broad storage permissions) into an uncompressed,
-            password-encrypted <code>.diabackup</code> file (<code>DIABKP01</code>,
+            password-encrypted <code>.diabackup</code> file (<code>DIABKP01</code>, max. <code>16 MB</code>,
             <code>PBKDF2-HMAC-SHA256</code> with at least 600,000 iterations, <code>HKDF-SHA256</code>, and
-            <code>AES-256-GCM</code>) and verify its contents before restoring (Merge or Replace). Your backup
-            password is never stored or transmitted.
+            <code>AES-256-GCM</code>) and verify its contents before restoring (Merge or Replace). Password
+            <code>CharArray</code> buffers are zeroed immediately in RAM and never stored or transmitted.
           </li>
           <li>
             <strong>Optional Self-Hosted Zero-Knowledge Family Sync:</strong> Only when you explicitly set up
             or join a sync group under <em>Settings → App → Family Sync</em> does the app connect over
-            <code>TLS 1.3</code> (no redirects; optional or mandatory in VPN/LAN mode with fixed
-            <code>SPKI-SHA256</code> pinning) to the sync server you operate and control yourself. Consumable
-            records and optional device labels leave the device solely pre-encrypted end-to-end
-            (<code>AES-256-GCM</code>, zero-knowledge); the server only sees ciphertexts, technical package
-            metadata (group ID, epoch, sequence), and public <code>P-256</code> device keys. Secondary devices
-            pair using a local <code>.diapair</code> file plus a 6-digit one-time PIN (no clipboard); revoking
-            a device automatically rotates the group key (<code>epoch + 1</code>). Before reminders and alarms,
-            a brief pull capped at <code>1.8 s</code> wait time (<code>5.0 s</code> max tail) checks whether a
-            partner already logged the replacement.
+            <code>TLS 1.3</code> (no redirects; optionally on public HTTPS URLs or mandatory in VPN/LAN mode
+            with fixed <code>SPKI-SHA256</code> pinning) to the sync server you operate and control yourself
+            (default quota <code>DIASYNC_MAX_GROUPS=1</code>). Consumable records and optional device labels
+            leave the device solely pre-encrypted end-to-end (<code>AES-256-GCM</code>, zero-knowledge); the
+            server only sees ciphertexts, technical package metadata (group ID, epoch, sequence), and public
+            <code>P-256</code> device keys. Secondary devices pair either in person via QR code
+            (<code>DIAPAIR-V1</code> up to <code>2,048 bytes</code>, decoded offline via
+            <code>CameraX</code>/<code>ZXing</code> without frame persistence) or via a local
+            <code>.diapair</code> file—each paired with a 5-minute 6-digit one-time PIN (no clipboard);
+            revoking a device automatically rotates the group key (<code>epoch + 1</code> with
+            <code>DIASYNC-MEMBER-BINDING-V1</code>). When a group is active, DiaRenew automatically syncs
+            silently in the background every 15 minutes (<code>BackgroundSyncJobService</code>, max.
+            <code>5 s</code>) and runs a brief pull capped at <code>1.8 s</code> wait time (<code>5.0 s</code>
+            max tail) before reminders and alarms to check whether a partner already logged the replacement.
           </li>
           <li>
             <strong>No Cleartext Traffic &amp; No Cloud Backup:</strong> <code>network_security_config</code>
@@ -208,9 +224,9 @@
           <li>
             <strong>App-Switcher, Screenshot &amp; Overlay Protection:</strong> DiaRenew disables automatic
             previews in the recent-apps switcher (<code>setRecentsScreenshotEnabled(false)</code>), enforces
-            <code>FLAG_SECURE</code> on sensitive backup and sync screens/dialogs, and hides non-system overlay
-            windows as well as obscured touches (<code>setHideOverlayWindows(true)</code>,
-            <code>filterTouchesWhenObscured</code>).
+            <code>FLAG_SECURE</code> on sensitive backup, sync, and scanner screens/dialogs, disables
+            autocorrect on sensitive input fields, and hides non-system overlay windows as well as obscured
+            touches (<code>setHideOverlayWindows(true)</code>, <code>filterTouchesWhenObscured</code>).
           </li>
         </ul>
 
@@ -222,17 +238,20 @@
         <ul>
           <li>
             <strong>Full Wipe Inside DiaRenew:</strong> Using <em>Settings → App → Delete all local data</em>
-            immediately stops any active tone preview or ongoing alarm playback, cancels scheduled reminders and
-            alarms, removes active notifications including all app-created notification channels
-            (<code>diarenew_*</code>), clears all 12 database tables with <code>PRAGMA secure_delete = ON</code>
-            (<code>PRAGMA wal_checkpoint(TRUNCATE)</code> and <code>VACUUM</code>), and irreversibly destroys
-            all local sync keys inside the <code>AndroidKeyStore</code> (crypto-shredding), returning the app
-            to the welcome screen.
+            immediately stops any active tone preview, ongoing alarm playback, and the periodic 15-minute
+            background sync job, cancels scheduled reminders and alarms, removes active notifications including
+            all app-created notification channels (<code>diarenew_*</code>), clears all 12 database tables with
+            <code>PRAGMA secure_delete = ON</code> (<code>PRAGMA wal_checkpoint(TRUNCATE)</code> before and
+            after <code>VACUUM</code>), and irreversibly destroys both the Room at-rest database key and all
+            local sync keys inside the <code>AndroidKeyStore</code> (crypto-shredding), returning the app to the
+            welcome screen.
           </li>
           <li>
             <strong>Ending Sync Only (<em>Leave sync group</em> / <em>Disconnect locally</em>):</strong>
-            Selectively deletes local sync credentials, sync state tables, and Keystore sync keys on this
-            device while keeping all local components, variants, and replacement history intact.
+            Cancels the periodic 15-minute background sync job and selectively deletes local sync credentials,
+            sync state tables, and Keystore sync keys on this device while keeping all local components,
+            variants, and replacement history intact. When the last remaining device leaves or is revoked, the
+            sync server automatically purges the empty <code>0</code>-member group.
           </li>
           <li>
             <strong>Via Android System Settings or Uninstalling:</strong> Clearing app storage under <em>Apps →
@@ -267,6 +286,17 @@
             </dd>
           </div>
           <div class="perm-item">
+            <dt><code>android.permission.CAMERA</code> (Camera – optional local QR pairing scan only)</dt>
+            <dd>
+              Optional runtime permission (hardware declared with <code>required="false"</code>, without
+              <code>RECORD_AUDIO</code>), requested solely on demand when you tap <em>Scan QR code</em> while
+              joining a sync group. Camera frames are analyzed strictly on-device in real time in volatile RAM
+              for the <code>DIAPAIR-V1</code> pairing QR code and immediately released/zeroed—no photos, videos,
+              or frames are ever stored or transmitted. If camera permission is declined, joining via a local
+              <code>.diapair</code> file and all offline features remain completely usable.
+            </dd>
+          </div>
+          <div class="perm-item">
             <dt><code>android.permission.POST_NOTIFICATIONS</code></dt>
             <dd>
               Displays visible local due-date reminders and collective replacement alarms using standard
@@ -287,7 +317,9 @@
           <div class="perm-item">
             <dt><code>android.permission.RECEIVE_BOOT_COMPLETED</code></dt>
             <dd>
-              Reschedules pending local reminders and alarms via a non-exported receiver after a device reboot
+              Reschedules pending local reminders and alarms via a non-exported receiver (and, when a sync group
+              is active, reschedules the periodic 15-minute background sync job via
+              <code>JobScheduler</code>/<code>BIND_JOB_SERVICE</code>) after a device reboot
               (<code>BOOT_COMPLETED</code>), an app update (<code>MY_PACKAGE_REPLACED</code>), changes to the
               exact-alarm permission state (<code>SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED</code>), or
               time-zone and system clock changes (<code>TIMEZONE_CHANGED</code>, <code>TIME_SET</code>).
