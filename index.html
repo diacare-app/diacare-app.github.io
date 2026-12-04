@@ -43,7 +43,7 @@
     </div>
   </header>
 
-  <main id="main-content" class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <section class="card hero-layout" aria-labelledby="hero-title">
       <div class="hero-banner">
         <img
@@ -125,7 +125,8 @@
             <h3>Wechsel bestätigen &amp; Historie pflegen</h3>
             <p>
               Dokumentiere geplante, verspätete oder vorzeitige Wechsel einzeln oder gemeinsam. Jeder Eintrag
-              lässt sich in der Historie nachvollziehen und jederzeit wieder rückgängig machen.
+              bleibt in der Historie nachvollziehbar – auch nach dem Löschen einer Komponente – und lässt sich
+              bei Bedarf rückgängig machen oder einzeln löschen.
             </p>
           </div>
         </article>
@@ -210,8 +211,13 @@
           <div class="feature-body">
             <h3>Nachvollziehbare Wechselhistorie</h3>
             <p>
-              Sieh alle Wechsel in einer Tages-Timeline mit Komponentenfilter sowie Varianten- und
-              Intervall-Snapshots und mache Fehleinträge jederzeit inklusive Zyklus-Neuberechnung rückgängig.
+              Sieh alle Wechsel in einer Tages-Timeline mit Komponentenfilter sowie Komponenten-, Varianten- und
+              Intervall-Snapshots: Selbst nach dem Löschen einer Komponente bleiben frühere Einträge erhalten
+              (im Detaildialog gekennzeichnet mit <em>„Komponente existiert nicht mehr.“</em>; ein aktiver Filter
+              springt sauber zurück). Im Detaildialog kannst du versehentliche Wechsel per
+              <em>„Rückgängig machen“</em> stornieren oder einzelne Einträge per <em>„Eintrag löschen“</em> nach
+              Sicherheitsabfrage endgültig entfernen – jeweils mit automatischer Zyklus-Neuberechnung und
+              Lösch-Tombstone-Abgleich im optionalen Familien-Sync.
             </p>
           </div>
         </article>

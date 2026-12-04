@@ -43,7 +43,7 @@
     </div>
   </header>
 
-  <main id="main-content" class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <section class="card">
       <h1>So funktioniert DiaRenew</h1>
       <p class="page-meta">
@@ -64,7 +64,7 @@
           <li><a href="#cycles">3. Übersicht, Zyklusstart &amp; Fälligkeitslogik</a></li>
           <li><a href="#replacements">4. Einzel-, Vorzeitig- &amp; Sammelwechsel</a></li>
           <li><a href="#notifications">5. Erinnerungen &amp; Sammel-Alarme</a></li>
-          <li><a href="#history">6. Wechselhistorie &amp; Rückgängig machen</a></li>
+          <li><a href="#history">6. Wechselhistorie, Rückgängig machen &amp; Löschen</a></li>
           <li><a href="#settings">7. Darstellung, Backup, Familien-Sync &amp; Datenlöschung</a></li>
         </ol>
       </nav>
@@ -82,7 +82,7 @@
         <ul>
           <li><strong>Übersicht:</strong> Zeigt alle aktiven Komponenten sortiert nach Dringlichkeit, Zählkacheln für <em>Aktiv</em>, <em>Heute</em> und <em>Überfällig</em> sowie Schnellaktionen für Start und Wechsel.</li>
           <li><strong>Komponenten:</strong> Verwaltet aktive und deaktivierte Komponenten über den Segment-Umschalter <em>Aktiv (N)</em> / <em>Inaktiv (N)</em> und den mittigen <strong>+</strong>-Button.</li>
-          <li><strong>Historie:</strong> Protokolliert jeden bestätigten oder rückgängig gemachten Wechsel chronologisch in Tagesgruppen.</li>
+          <li><strong>Historie:</strong> Protokolliert jeden bestätigten oder rückgängig gemachten Wechsel chronologisch in Tagesgruppen – inklusive erhaltener Snapshots gelöschter Komponenten sowie Einzel-Löschfunktion im Detaildialog.</li>
           <li><strong>Einstellungen:</strong> Konfiguriert Erinnerung und Alarm getrennt, den Alarmton, die Darstellung, verschlüsselte Backups (<em>Daten &amp; Sicherung</em>), den optionalen <em>Familien-Sync</em> sowie die vollständige Löschung aller lokalen Daten.</li>
         </ul>
       </div>
@@ -101,7 +101,7 @@
           <li><strong>Icon (16 lokale Symbole):</strong> Auswahl aus einer 4×4-Übersicht (z. B. Katheter, Schlauch, Patrone, Patch-Pumpe, CGM-Sensor, Transmitter, Lanzette, Teststreifen, Insulinpen, Pen-Nadel, Spritze, Pflaster, Batterie, Notfallspray, Kühltasche, Weitere).</li>
           <li><strong>Wechselintervall (1–20 ganze Tage):</strong> Über den Stepper frei wählbar – ohne medizinische Vorgabe oder Voreinstellung.</li>
           <li><strong>Optionale Varianten (0–20 pro Komponente):</strong> Falls du verschiedene Ausführungen derselben Komponente nutzt (z. B. unterschiedliche Katheterlängen oder Sensortypen), kannst du bis zu 20 Varianten mit eigenem Namen und eigenem Intervall (1–20 Tage) anlegen. Sobald mindestens eine Variante existiert, bestimmt die Variante das Wechselintervall: Bei einer Variante wird es automatisch genutzt, ab zwei Varianten wählst du beim Zyklusstart und bei jedem Wechsel die verwendete Variante aus.</li>
-          <li><strong>Deaktivieren statt Löschen:</strong> Über <em>Komponente bearbeiten → Deaktivieren</em> pausierst du nicht mehr benötigte Komponenten. Deaktivierte Komponenten lösen keine neuen Erinnerungen oder Alarme aus, behalten aber ihre vollständige Historie und lassen sich unter <em>Inaktiv (N)</em> jederzeit wieder aktivieren.</li>
+          <li><strong>Deaktivieren (Pause) &amp; Komponente löschen:</strong> Über <em>Komponente bearbeiten → Deaktivieren</em> (Pause-Symbol oben rechts) pausierst du nicht mehr benötigte Komponenten ohne Historienverlust und aktivierst sie unter <em>Inaktiv (N)</em> jederzeit wieder. Über <em>Komponente löschen</em> am Formularende entfernst du eine Komponente nach Bestätigung endgültig; ihre früheren Historieneinträge bleiben dabei als Snapshot (letzter Name, Symbol, Variante und Intervall) erhalten, sind im Detaildialog mit dem Hinweis <em>„Komponente existiert nicht mehr.“</em> gekennzeichnet, und ein aktiver Komponentenfilter in der Historie springt automatisch auf <em>Alle Komponenten</em> zurück, falls die gefilterte Komponente nicht mehr existiert.</li>
         </ul>
       </div>
 
@@ -308,30 +308,33 @@
     </section>
 
     <section id="history" class="card guide-section" aria-labelledby="history-title">
-      <h2 id="history-title">6. Wechselhistorie &amp; Rückgängig machen</h2>
+      <h2 id="history-title">6. Wechselhistorie, Rückgängig machen &amp; Löschen</h2>
       <div class="guide-split">
         <div class="guide-text">
           <p>
-            Im Tab <strong>Historie</strong> werden alle bestätigten Wechsel chronologisch nach Tagen gruppiert
-            dargestellt. Über die Filterchips am oberen Rand kannst du zwischen <em>Alle Komponenten</em> und
-            einzelnen Komponenten wechseln.
+            Im Tab <strong>Historie</strong> werden alle dokumentierten Wechsel chronologisch nach Tagen gruppiert
+            dargestellt. Über die Filterchips am oberen Rand wechselst du zwischen <em>Alle Komponenten</em> und
+            einzelnen Komponenten; existiert eine aktuell gefilterte Komponente nach dem Löschen oder einem
+            Sync-Abgleich nicht mehr, springt der aktive Filter sauber auf <em>Alle Komponenten</em> zurück.
           </p>
           <p>
-            Jeder Historieneintrag hält neben dem tatsächlichen Wechselzeitpunkt und dem Erfassungszeitpunkt
-            auch die damals verwendete Variante, das zu diesem Zeitpunkt gültige Intervall, die Einstufung
-            (<em>Regulär</em> oder <em>Vorzeitig</em>), einen eventuellen Wechselgrund sowie bei aktiviertem
-            Familien-Sync das optionale Gerätekürzel (<em>„Erfasst von: …“</em>) fest. Wurden zwei gültige
-            Wechsel derselben Komponente innerhalb von 60 Minuten auf verschiedenen Geräten erfasst, erscheint
-            auf <em>Übersicht</em> und <em>Historie</em> ein schließbares Warnbanner zur Prüfung.
+            Jeder Historieneintrag speichert neben Wechsel- und Erfassungszeitpunkt auch Name, Symbol, damals
+            verwendete Variante und gültiges Intervall als Snapshot, die Einstufung (<em>Regulär</em> oder
+            <em>Vorzeitig</em>), einen eventuellen Wechselgrund sowie bei aktiviertem Familien-Sync das optionale
+            Gerätekürzel (<em>„Erfasst von: …“</em>). Wurde eine Komponente später endgültig gelöscht, bleiben
+            ihre früheren Einträge als Snapshot erhalten und sind im Detaildialog mit dem Hinweis
+            <em>„Komponente existiert nicht mehr.“</em> gekennzeichnet. Wurden zwei gültige Wechsel derselben
+            Komponente innerhalb von 60 Minuten auf verschiedenen Geräten erfasst, erscheint auf
+            <em>Übersicht</em> und <em>Historie</em> ein schließbares Warnbanner zur Prüfung.
           </p>
           <p>
-            Tippe auf einen Eintrag, um die <strong>Wechseldetails</strong> zu öffnen und ihn bei Bedarf
-            zeitlich unbegrenzt <strong>rückgängig zu machen</strong>:
+            Tippe auf einen Eintrag, um den <strong>Detaildialog</strong> zu öffnen. Dort stehen zwei klar
+            getrennte Korrekturaktionen bereit:
           </p>
           <ul>
-            <li>Nach deiner Bestätigung wird der Eintrag nicht spurlos gelöscht, sondern transparent als <em>Rückgängig gemacht</em> samt Korrekturzeitpunkt markiert.</li>
-            <li>DiaRenew ermittelt sofort den jüngsten verbleibenden gültigen Wechsel, berechnet den nächsten Wechseltag, den Fälligkeitsstatus sowie ausstehende Erinnerungen und Alarme neu.</li>
-            <li>Wird der einzige Starteintrag einer Komponente storniert, kehrt diese sauber in den Zustand <em>Noch nicht gestartet</em> zurück.</li>
+            <li><strong>Rückgängig machen (für versehentliche Wechsel):</strong> Markiert einen gültigen Eintrag einer vorhandenen Komponente zeitlich unbegrenzt nach Bestätigung transparent als <em>Rückgängig gemacht</em> samt Korrekturzeitpunkt, damit die Korrekturspur erhalten bleibt.</li>
+            <li><strong>Eintrag löschen (endgültiges Entfernen):</strong> Entfernt einen einzelnen Historieneintrag über <em>„Eintrag löschen“</em> nach Sicherheitsabfrage endgültig aus der Historie (auch für bereits rückgängig gemachte Einträge oder Einträge gelöschter Komponenten). Im optionalen Familien-Sync wird die Löschung per Lösch-Tombstone zuverlässig auf alle gekoppelten Geräte übertragen.</li>
+            <li><strong>Automatische Zyklus-Neuberechnung:</strong> Sowohl beim Rückgängigmachen als auch beim Löschen eines Eintrags einer vorhandenen Komponente ermittelt DiaRenew sofort den jüngsten verbleibenden gültigen Wechsel, berechnet nächsten Wechseltag, Fälligkeitsstatus sowie Erinnerungen und Alarme neu – oder setzt die Komponente ohne verbleibenden gültigen Wechsel sauber auf <em>Noch nicht gestartet</em> zurück.</li>
           </ul>
         </div>
 
@@ -377,7 +380,7 @@
             <li><strong>Daten &amp; Sicherung:</strong> Passwortverschlüsseltes lokales Backup (<code>.diabackup</code>) erstellen, prüfen und wiederherstellen.</li>
             <li><strong>Familien-Sync:</strong> Optionaler, Ende-zu-Ende-verschlüsselter Abgleich über deinen eigenen Sync-Server.</li>
             <li><strong>Über DiaRenew:</strong> Zeigt die installierte App-Version, den Datenschutzhinweis sowie den Hinweis zur Zweckbestimmung.</li>
-            <li><strong>Alle lokalen Daten löschen:</strong> Beendet nach ausdrücklicher Bestätigung aktive Tonvorschauen, Alarmwiedergaben sowie den periodischen 15-Minuten-Hintergrund-Sync-Job, entfernt Benachrichtigungen und Kanäle, bricht Erinnerungen und Alarme ab, leert alle 12 lokalen Datenbanktabellen inklusive <code>PRAGMA secure_delete = ON</code>, vernichtet sowohl den Datenbank-At-Rest-Schlüssel als auch alle Sync-Schlüssel unwiderruflich im Android Keystore und kehrt zur Willkommensansicht zurück.</li>
+            <li><strong>Alle lokalen Daten löschen:</strong> Beendet nach ausdrücklicher Bestätigung aktive Tonvorschauen, Alarmwiedergaben sowie den periodischen 15-Minuten-Hintergrund-Sync-Job, entfernt Benachrichtigungen und Kanäle, bricht Erinnerungen und Alarme ab, leert alle 13 lokalen Datenbanktabellen inklusive <code>PRAGMA secure_delete = ON</code>, vernichtet sowohl den Datenbank-At-Rest-Schlüssel als auch alle Sync-Schlüssel unwiderruflich im Android Keystore und kehrt zur Willkommensansicht zurück.</li>
           </ul>
         </div>
 

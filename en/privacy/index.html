@@ -43,7 +43,7 @@
     </div>
   </header>
 
-  <main id="main-content" class="container container--narrow">
+  <main id="main-content" class="container container--narrow" tabindex="-1">
     <article class="card legal-article">
       <h1>Privacy Policy</h1>
       <p class="page-meta">
@@ -178,11 +178,11 @@
 
         <h3>3.2 Storage Location, Encrypted Backup, Optional Family Sync &amp; Network Safeguards</h3>
         <p>
-          All app data are stored in a local SQLite/Room database (<code>DiaRenewDatabase</code>, schema v14)
-          inside Android's private, sandboxed internal app storage, which is isolated from other apps. All 9
-          sensitive text columns (including component and variant names, custom reasons, custom alarm tone
+          All app data are stored in a local SQLite/Room database (<code>DiaRenewDatabase</code>, schema v15,
+          13 tables) inside Android's private, sandboxed internal app storage, which is isolated from other apps. All 10
+          sensitive text columns (including component and variant names, deleted-component name snapshots in history, custom reasons, custom alarm tone
           titles, device labels, and sync snapshots) are additionally encrypted column-by-column using
-          <code>AES-256-GCM</code> (<code>ENC1:</code>, key <code>diarenew_room_at_rest_aes_v1</code> in
+          <code>AES-256-GCM</code> (<code>ENC2:</code>/<code>ENC1:</code>, TEE-backed wrap key in
           <code>AndroidKeyStore</code>, StrongBox with TEE fallback) and cleaned via
           <code>PRAGMA wal_checkpoint(TRUNCATE)</code> after destructive mutations. Required fonts (Roboto) and
           default alarm tones are bundled directly in the app without network requests.
@@ -232,15 +232,15 @@
 
         <h3>3.3 Retention &amp; Deletion by You</h3>
         <p>
-          Your entries remain on your device until you revert individual history entries, deactivate
-          components, leave a sync group, or delete all app data:
+          Your entries remain on your device until you revert or delete individual history entries, deactivate or
+          permanently delete components, leave a sync group, or delete all app data:
         </p>
         <ul>
           <li>
             <strong>Full Wipe Inside DiaRenew:</strong> Using <em>Settings → App → Delete all local data</em>
             immediately stops any active tone preview, ongoing alarm playback, and the periodic 15-minute
             background sync job, cancels scheduled reminders and alarms, removes active notifications including
-            all app-created notification channels (<code>diarenew_*</code>), clears all 12 database tables with
+            all app-created notification channels (<code>diarenew_*</code>), clears all 13 database tables with
             <code>PRAGMA secure_delete = ON</code> (<code>PRAGMA wal_checkpoint(TRUNCATE)</code> before and
             after <code>VACUUM</code>), and irreversibly destroys both the Room at-rest database key and all
             local sync keys inside the <code>AndroidKeyStore</code> (crypto-shredding), returning the app to the

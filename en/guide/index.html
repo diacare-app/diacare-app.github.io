@@ -43,7 +43,7 @@
     </div>
   </header>
 
-  <main id="main-content" class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <section class="card">
       <h1>How DiaRenew Works</h1>
       <p class="page-meta">
@@ -64,7 +64,7 @@
           <li><a href="#cycles">3. Overview, Cycle Start &amp; Due-Date Logic</a></li>
           <li><a href="#replacements">4. Single, Premature &amp; Joint Replacements</a></li>
           <li><a href="#notifications">5. Reminders &amp; Collective Alarms</a></li>
-          <li><a href="#history">6. Replacement History &amp; Reverting Entries</a></li>
+          <li><a href="#history">6. Replacement History, Undo &amp; Deleting Entries</a></li>
           <li><a href="#settings">7. Appearance, Backup, Family Sync &amp; Data Deletion</a></li>
         </ol>
       </nav>
@@ -82,7 +82,7 @@
         <ul>
           <li><strong>Overview:</strong> Displays all active components sorted by urgency, summary tiles for <em>Active</em>, <em>Today</em>, and <em>Overdue</em>, and quick start or replacement actions.</li>
           <li><strong>Components:</strong> Manages active and inactive components via the <em>Active (N)</em> / <em>Inactive (N)</em> segmented toggle and the centered <strong>+</strong> button.</li>
-          <li><strong>History:</strong> Logs every confirmed or reverted replacement chronologically grouped by day.</li>
+          <li><strong>History:</strong> Logs every confirmed or undone replacement chronologically grouped by day—including preserved snapshots of deleted components and single-entry deletion in the detail dialog.</li>
           <li><strong>Settings:</strong> Configures reminders and alarms independently, alarm tones, app appearance, encrypted backups (<em>Data &amp; Backup</em>), optional <em>Family Sync</em>, and full local data deletion.</li>
         </ul>
       </div>
@@ -101,7 +101,7 @@
           <li><strong>Icon (16 local icons):</strong> Pick from a 4×4 grid of diabetes and supply symbols (e.g., catheter, tube, cartridge, patch pump, CGM sensor, transmitter, lancet, test strip, insulin pen, pen needle, syringe, patch, battery, emergency spray, cooling pouch, more).</li>
           <li><strong>Replacement interval (1–20 whole days):</strong> Configured via stepper without any medical defaults or suggestions.</li>
           <li><strong>Optional variants (0–20 per component):</strong> If you use multiple versions of the same consumable (e.g., different cannula lengths or sensor models), add up to 20 variants with individual names and intervals (1–20 days). Once at least one variant exists, variants supply the interval: a single variant is applied automatically, while 2 or more variants prompt you to choose the active variant on cycle start and each replacement.</li>
-          <li><strong>Deactivate instead of delete:</strong> Open a component to deactivate it when paused. Deactivated components stop triggering reminders or alarms while preserving their complete replacement history and can be reactivated anytime under <em>Inactive (N)</em>.</li>
+          <li><strong>Deactivate (pause) or permanently delete:</strong> Use the top-right pause button in <em>Edit component</em> to pause a component without losing its history and reactivate it anytime under <em>Inactive (N)</em>. Use <em>Delete component</em> at the bottom of the form to permanently remove a component after confirmation; its past history entries remain preserved as snapshots (last saved name, icon, variant, and interval), are marked with <em>“Component no longer exists.”</em> in the detail dialog, and any active component filter in History resets cleanly to <em>All components</em> if the filtered component no longer exists.</li>
         </ul>
       </div>
 
@@ -303,28 +303,32 @@
     </section>
 
     <section id="history" class="card guide-section" aria-labelledby="history-title">
-      <h2 id="history-title">6. Replacement History &amp; Reverting Entries</h2>
+      <h2 id="history-title">6. Replacement History, Undo &amp; Deleting Entries</h2>
       <div class="guide-split">
         <div class="guide-text">
           <p>
-            The <strong>History</strong> tab lists all confirmed replacements chronologically grouped by date.
-            Filter chips at the top let you switch between <em>All components</em> and individual components.
+            The <strong>History</strong> tab lists all logged replacements chronologically grouped by date.
+            Filter chips at the top let you switch between <em>All components</em> and individual components; if
+            a currently filtered component no longer exists after deletion or sync, the active filter resets
+            cleanly to <em>All components</em>.
           </p>
           <p>
-            Each entry records the actual replacement timestamp, recording timestamp, selected variant, active
-            interval snapshot, classification (<em>Regular</em> or <em>Premature</em>), any premature reason,
-            and—when Family Sync is enabled—the optional device label (<em>“Recorded by: …”</em>). If two valid
-            replacements for the same component are logged on different devices within 60 minutes, a dismissible
-            warning banner appears on <em>Overview</em> and <em>History</em>.
+            Each entry stores the replacement timestamp, recording timestamp, component name and icon snapshot,
+            selected variant, active interval snapshot, classification (<em>Regular</em> or <em>Premature</em>),
+            any premature reason, and—when Family Sync is enabled—the optional device label
+            (<em>“Recorded by: …”</em>). If a component is permanently deleted later, its earlier history entries
+            remain preserved as snapshots and display the note <em>“Component no longer exists.”</em> in the
+            detail dialog. If two valid replacements for the same component are logged on different devices
+            within 60 minutes, a dismissible warning banner appears on <em>Overview</em> and <em>History</em>.
           </p>
           <p>
-            Tap any entry to inspect its <strong>Replacement details</strong> and—without any time limit—<strong>revert</strong>
-            a mistaken entry:
+            Tap any entry to open its <strong>detail dialog</strong>, which offers two distinct correction
+            actions:
           </p>
           <ul>
-            <li>After confirmation, the entry remains transparently marked as <em>Reverted</em> along with the correction timestamp.</li>
-            <li>DiaRenew immediately recalculates the latest valid replacement, next due date, due status, and pending reminders or alarms.</li>
-            <li>Reverting the sole cycle-start entry cleanly returns the component to <em>Not started</em>.</li>
+            <li><strong>Undo (for accidental replacements):</strong> Marks a valid entry of an existing component as <em>Reverted</em> along with the correction timestamp after confirmation (with no time limit), preserving a visible audit trail.</li>
+            <li><strong>Delete entry (permanent removal):</strong> Permanently removes a single history entry via <em>“Delete entry”</em> after a confirmation prompt (including already reverted entries or entries of deleted components). When optional Family Sync is active, the deletion is synchronized across paired devices via a deletion tombstone.</li>
+            <li><strong>Automatic cycle recalculation:</strong> Both undoing and deleting an entry of an existing component immediately recalculate the latest remaining valid replacement, next due date, due status, and pending reminders or alarms—or cleanly return the component to <em>Not started</em> if no valid replacement remains.</li>
           </ul>
         </div>
 
@@ -369,7 +373,7 @@
             <li><strong>Data &amp; Backup:</strong> Create, inspect, and restore password-encrypted local backups (<code>.diabackup</code>).</li>
             <li><strong>Family Sync:</strong> Optional end-to-end encrypted synchronization via your own self-hosted server.</li>
             <li><strong>About DiaRenew:</strong> Displays the installed app version, privacy summary, and non-medical-device notice.</li>
-            <li><strong>Delete all local data:</strong> After explicit confirmation, immediately stops any active tone preview, ongoing alarm playback, and the periodic 15-minute background sync job, cancels all scheduled reminders/alarms, removes active notifications and app notification channels, wipes all 12 local database tables with <code>PRAGMA secure_delete = ON</code>, irreversibly shreds both the database at-rest key and all sync keys in the Android Keystore, and resets the app to the welcome screen.</li>
+            <li><strong>Delete all local data:</strong> After explicit confirmation, immediately stops any active tone preview, ongoing alarm playback, and the periodic 15-minute background sync job, cancels all scheduled reminders/alarms, removes active notifications and app notification channels, wipes all 13 local database tables with <code>PRAGMA secure_delete = ON</code>, irreversibly shreds both the database at-rest key and all sync keys in the Android Keystore, and resets the app to the welcome screen.</li>
           </ul>
         </div>
 

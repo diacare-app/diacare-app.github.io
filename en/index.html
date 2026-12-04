@@ -43,7 +43,7 @@
     </div>
   </header>
 
-  <main id="main-content" class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <section class="card hero-layout" aria-labelledby="hero-title">
       <div class="hero-banner">
         <img
@@ -122,8 +122,9 @@
           <div class="step-body">
             <h3>Confirm Replacements &amp; Manage History</h3>
             <p>
-              Log planned, late, or premature replacements individually or together. Every entry stays visible
-              in the history timeline and can be reverted at any time.
+              Log planned, late, or premature replacements individually or together. Entries remain preserved
+              in the history timeline—even after deleting a component—and can be undone or individually deleted
+              whenever needed.
             </p>
           </div>
         </article>
@@ -207,8 +208,12 @@
           <div class="feature-body">
             <h3>Auditable Replacement History</h3>
             <p>
-              Browse replacements in a daily timeline with component filters plus variant and interval
-              snapshots, and revert mistakes at any time with automatic cycle recalculation.
+              Browse replacements in a daily timeline with component filters plus component, variant, and interval
+              snapshots: past entries remain preserved as snapshots even if a component is permanently deleted
+              (marked <em>“Component no longer exists.”</em> in the detail dialog, with active filters resetting
+              cleanly). From an entry’s detail dialog, use <em>“Undo”</em> for accidental replacements or
+              <em>“Delete entry”</em> to permanently remove a single entry after confirmation—both automatically
+              recalculate active due dates and sync deletion tombstones in optional Family Sync.
             </p>
           </div>
         </article>

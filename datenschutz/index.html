@@ -43,7 +43,7 @@
     </div>
   </header>
 
-  <main id="main-content" class="container container--narrow">
+  <main id="main-content" class="container container--narrow" tabindex="-1">
     <article class="card legal-article">
       <h1>Datenschutzerklärung</h1>
       <p class="page-meta">
@@ -184,10 +184,10 @@
         <h3>3.2 Speicherort, verschlüsselte Sicherung, optionaler Familien-Sync &amp; Netzwerksicherheit</h3>
         <p>
           Sämtliche App-Daten werden in einer lokalen SQLite-/Room-Datenbank (<code>DiaRenewDatabase</code>,
-          Schema v14) im geschützten privaten App-Speicher von Android abgelegt; alle 9 sensiblen Textspalten
-          (darunter Komponenten-/Variantennamen, eigene Gründe, benutzerdefinierte Tontitel, Gerätekürzel und
-          Sync-Snapshots) werden zusätzlich spaltenweise mit <code>AES-256-GCM</code> (<code>ENC1:</code>,
-          Schlüssel <code>diarenew_room_at_rest_aes_v1</code> im <code>AndroidKeyStore</code>, StrongBox mit
+          Schema v15, 13 Tabellen) im geschützten privaten App-Speicher von Android abgelegt; alle 10 sensiblen Textspalten
+          (darunter Komponenten-/Variantennamen, Namens-Snapshots gelöschter Komponenten in der Historie, eigene Gründe, benutzerdefinierte Tontitel, Gerätekürzel und
+          Sync-Snapshots) werden zusätzlich spaltenweise mit <code>AES-256-GCM</code> (<code>ENC2:</code>/<code>ENC1:</code>,
+          TEE-gestützter Wrap-Schlüssel im <code>AndroidKeyStore</code>, StrongBox mit
           TEE-Fallback) verschlüsselt und nach destruktiven Mutationen mittels
           <code>PRAGMA wal_checkpoint(TRUNCATE)</code> bereinigt. Andere Apps können ohne Systemrechte nicht
           auf diesen Speicherbereich zugreifen. Benötigte Schriftarten (Roboto) und Standard-Alarmtöne sind
@@ -242,8 +242,9 @@
 
         <h3>3.3 Speicherdauer und Löschung durch dich</h3>
         <p>
-          Deine Daten bleiben lokal gespeichert, bis du einzelne Wechsel in der Historie rückgängig machst,
-          Komponenten deaktivierst, eine Sync-Gruppe verlässt oder eine vollständige Löschung vornimmst:
+          Deine Daten bleiben lokal gespeichert, bis du einzelne Einträge in der Historie rückgängig machst oder
+          löschst, Komponenten deaktivierst oder endgültig löschst, eine Sync-Gruppe verlässt oder eine vollständige
+          Löschung vornimmst:
         </p>
         <ul>
           <li>
@@ -251,7 +252,7 @@
             werden nach deiner ausdrücklichen Bestätigung aktive Tonvorschauen, eine laufende Alarmtonwiedergabe
             sowie der periodische 15-Minuten-Hintergrund-Sync-Job sofort gestoppt, geplante Erinnerungen und
             Alarme abgebrochen, aktive Benachrichtigungen einschließlich sämtlicher App-eigenen
-            Benachrichtigungskanäle (<code>diarenew_*</code>) gelöscht, alle 12 Datenbanktabellen mit aktivem
+            Benachrichtigungskanäle (<code>diarenew_*</code>) gelöscht, alle 13 Datenbanktabellen mit aktivem
             <code>PRAGMA secure_delete = ON</code> geleert (<code>PRAGMA wal_checkpoint(TRUNCATE)</code> vor
             und nach <code>VACUUM</code>) sowie sowohl alle lokalen Sync-Schlüssel als auch der
             Room-At-Rest-Datenbankschlüssel im <code>AndroidKeyStore</code> unwiderruflich vernichtet
