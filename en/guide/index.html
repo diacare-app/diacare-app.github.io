@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>How DiaRenew Works – App Guide</title>
-  <meta name="description" content="Complete functional guide to the DiaRenew Android app: custom components, optional variants, cycle start, single and joint replacements, reminders, collective alarms, history, encrypted backup, optional Family Sync, and data deletion.">
+  <title>How DiaCare Works – App Guide</title>
+  <meta name="description" content="Complete functional guide to the DiaCare Android app: custom components, optional variants, cycle start, single and joint replacements, reminders, collective alarms, history, encrypted backup, optional Family Sync, and data deletion.">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="../../assets/styles.css">
   <link rel="alternate" hreflang="de" href="../../anleitung/">
@@ -25,7 +25,7 @@
           <path class="logo-deep-stroke" d="M 50.8,43.2 C 52.4,35.8 57.5,34.1 62.6,34.1 C 71.5,34.1 78.0,41.5 76.0,50.4 C 74.8,55.5 71.0,60.0 72.4,68.5" />
           <path class="logo-deep-fill" fill-rule="evenodd" d="M 82.2,59.4 A 10.8,10.8 0 1,0 82.2,81.0 A 10.8,10.8 0 1,0 82.2,59.4 Z M 82.2,61.4 A 8.8,8.8 0 1,0 82.2,79.0 A 8.8,8.8 0 1,0 82.2,61.4 Z M 82.2,68.3 A 1.9,1.9 0 1,0 82.2,72.1 A 1.9,1.9 0 1,0 82.2,68.3 Z" />
         </svg>
-        <span class="sr-only">DiaRenew</span><span aria-hidden="true"><span class="brand-wordmark-lead">Dia</span><span class="brand-wordmark-accent">Renew</span></span>
+        <span class="sr-only">DiaCare</span><span aria-hidden="true"><span class="brand-wordmark-lead">Dia</span><span class="brand-wordmark-accent">Care</span></span>
       </a>
 
       <div class="header-controls">
@@ -45,12 +45,12 @@
 
   <main id="main-content" class="container" tabindex="-1">
     <section class="card">
-      <h1>How DiaRenew Works</h1>
+      <h1>How DiaCare Works</h1>
       <p class="page-meta">
-        Functional guide for <strong>DiaRenew</strong> (<code>de.diarenew.app</code>, Android 15+)
+        Functional guide for <strong>DiaCare</strong> (<code>de.diacare.app</code>, Android 15+)
       </p>
       <p class="hero-lead">
-        DiaRenew helps you organize recurring consumable replacements—such as infusion sets, tubing,
+        DiaCare helps you organize recurring consumable replacements—such as infusion sets, tubing,
         reservoirs, or CGM sensors—offline-first on your own device. Every replacement cycle runs
         independently, and replacements are recorded only after explicit confirmation, complemented by
         password-encrypted backups and optional zero-knowledge Family Sync.
@@ -74,7 +74,7 @@
       <h2 id="overview-title">1. Core Principles &amp; App Structure</h2>
       <div class="guide-text">
         <p>
-          On first launch, DiaRenew displays a one-time welcome screen (“Your Components. Your Rhythm.”). After
+          On first launch, DiaCare displays a one-time welcome screen (“Your Components. Your Rhythm.”). After
           tapping <strong>Start now</strong>, the app starts intentionally empty with zero pre-installed items:
           you define only the consumables you actually use.
         </p>
@@ -117,7 +117,7 @@
                 height="1720"
                 loading="lazy"
                 decoding="async"
-                alt="DiaRenew component editor with name field, icon selector, 1–20 day stepper, and variants section">
+                alt="DiaCare component editor with name field, icon selector, 1–20 day stepper, and variants section">
             </picture>
           </div>
           <figcaption class="phone-caption">Create component: custom name, icon, 1–20 day interval, and optional variants</figcaption>
@@ -205,7 +205,7 @@
             <p>
               Tap <strong>Mark as replaced</strong> or <strong>Replace early</strong> to open the replacement
               sheet with a clickable date and time card (defaulting to <em>Now</em>, editable to any past time
-              after the previous replacement). DiaRenew classifies the entry as a <em>Planned</em>,
+              after the previous replacement). DiaCare classifies the entry as a <em>Planned</em>,
               <em>Late</em>, or <em>Premature replacement</em> and previews the new due date.
             </p>
             <p>
@@ -224,7 +224,7 @@
             </p>
             <p>
               Where applicable, select each component’s variant and provide a premature reason per item. On
-              confirmation, DiaRenew creates an individual history entry and recalculates each cycle separately.
+              confirmation, DiaCare creates an individual history entry and recalculates each cycle separately.
             </p>
           </div>
         </div>
@@ -277,11 +277,11 @@
           </p>
           <ul>
             <li><strong>Reminder (default 08:00):</strong> Sends a standard Android notification on a component’s due date using your smartphone’s default notification sound. If you replace the component beforehand, the pending reminder is skipped automatically.</li>
-            <li><strong>Collective Alarm (default 20:00):</strong> Checks from the configured alarm time onward whether any active components are due today or overdue. If items remain open, DiaRenew schedules a system alarm clock (<code>setAlarmClock</code>) backed by a short-lived playback service so the alarm rings reliably on Android’s alarm audio stream in the foreground, in the background, with the screen off, after closing DiaRenew from Recent Apps, on silent ringer mode, and—while alarms remain enabled—even if notification permission is denied, repeating every <strong>5 to 60 minutes</strong> (default: 15 minutes) across midnight until all due items are confirmed replaced or deactivated.</li>
+            <li><strong>Collective Alarm (default 20:00):</strong> Checks from the configured alarm time onward whether any active components are due today or overdue. If items remain open, DiaCare schedules a system alarm clock (<code>setAlarmClock</code>) backed by a short-lived playback service so the alarm rings reliably on Android’s alarm audio stream in the foreground, in the background, with the screen off, after closing DiaCare from Recent Apps, on silent ringer mode, and—while alarms remain enabled—even if notification permission is denied, repeating every <strong>5 to 60 minutes</strong> (default: 15 minutes) across midnight until all due items are confirmed replaced or deactivated.</li>
             <li><strong>Silencing &amp; ending an alarm cycle:</strong> Tapping the <em>“Stop sound”</em> notification action (as well as opening or swiping away the notification) immediately stops active 30-second sound playback; however, the 5–60 minute repeat cycle continues until all due components are confirmed replaced or deactivated.</li>
-            <li><strong>Silent suppression &amp; background sync (Family Sync):</strong> When a sync group is active, DiaRenew automatically syncs consumable changes silently in the background every <strong>15 minutes</strong> (<code>JobScheduler</code>) and additionally runs a brief pre-trigger pull (capped at 1.8 s wait time, fail-safe-open) before each reminder and alarm to check whether a paired family device has already logged the replacement. If so, notifications and alarm playback are suppressed silently.</li>
+            <li><strong>Silent suppression &amp; background sync (Family Sync):</strong> When a sync group is active, DiaCare automatically syncs consumable changes silently in the background every <strong>15 minutes</strong> (<code>JobScheduler</code>) and additionally runs a brief pre-trigger pull (capped at 1.8 s wait time, fail-safe-open) before each reminder and alarm to check whether a paired family device has already logged the replacement. If so, notifications and alarm playback are suppressed silently.</li>
             <li><strong>Audible alarm tones &amp; vibration:</strong> Under <em>Alarm → Alarm tone</em>, choose between three bundled presets—<em>Critical Safety Alarm</em> (default: loops for up to 30 seconds on Android’s alarm audio stream while temporarily raising alarm volume to 100 % and restoring the prior level afterward), <em>Safety Alarm</em>, and <em>Classic Wake</em>—or pick your own device alarm tone via <em>Custom alarm tone</em> (all options support a direct 10-second preview), plus optional vibration. Safety alarms intentionally omit a silent option and do not override Android’s Do Not Disturb mode.</li>
-            <li><strong>Reboot, time-zone &amp; OS boundary resilience:</strong> After device reboots, app updates, time-zone or clock changes, or exact-alarm permission updates, DiaRenew reschedules pending alerts automatically. Swiping DiaRenew from Recent Apps does not cancel scheduled alarms; only manually triggering <em>Force stop</em> in Android System Settings pauses alerts until you open the app again. If notification or exact-alarm permission is missing, a banner links directly to system settings.</li>
+            <li><strong>Reboot, time-zone &amp; OS boundary resilience:</strong> After device reboots, app updates, time-zone or clock changes, or exact-alarm permission updates, DiaCare reschedules pending alerts automatically. Swiping DiaCare from Recent Apps does not cancel scheduled alarms; only manually triggering <em>Force stop</em> in Android System Settings pauses alerts until you open the app again. If notification or exact-alarm permission is missing, a banner links directly to system settings.</li>
           </ul>
         </div>
 
@@ -375,7 +375,7 @@
             </li>
             <li><strong>Data &amp; Backup:</strong> Create, inspect, and restore password-encrypted local backups (<code>.diabackup</code>).</li>
             <li><strong>Family Sync:</strong> Optional end-to-end encrypted synchronization via your own self-hosted server.</li>
-            <li><strong>About DiaRenew:</strong> Displays the installed app version, privacy summary, and non-medical-device notice.</li>
+            <li><strong>About DiaCare:</strong> Displays the installed app version, privacy summary, and non-medical-device notice.</li>
             <li><strong>Delete all local data:</strong> After explicit confirmation, immediately stops any active tone preview, ongoing alarm playback, and the periodic 15-minute background sync job, cancels all scheduled reminders/alarms, removes active notifications and app notification channels, wipes all 13 local database tables with <code>PRAGMA secure_delete = ON</code>, irreversibly shreds both the database at-rest key and all sync keys in the Android Keystore, and resets the app to the welcome screen.</li>
           </ul>
         </div>
@@ -407,7 +407,7 @@
             with password buffers zeroed immediately in RAM)—excluding device-specific preferences.
           </p>
           <p>
-            Before applying an import, DiaRenew decrypts the file into a <strong>Verified preview</strong> with
+            Before applying an import, DiaCare decrypts the file into a <strong>Verified preview</strong> with
             creation timestamp and item counts. When local items already exist, you choose between
             <strong>Merge</strong> (deterministic conflict resolution) and <strong>Replace local data</strong>.
           </p>
@@ -419,7 +419,7 @@
             Synchronize multiple smartphones end-to-end encrypted solely through your own self-hosted sync
             server—for example via the native Debian/Raspberry Pi package (<code>.deb</code>, dual-stack
             <code>[::]:8443</code>, built-in <code>TLS 1.3</code> with automatic certificate renewal preserving the
-            <code>SPKI-SHA256</code> pin shown by <code>diarenew-sync-server status</code>, default
+            <code>SPKI-SHA256</code> pin shown by <code>diacare-sync-server status</code>, default
             <code>DIASYNC_MAX_GROUPS=1</code> quota, and optional <code>Setup token</code>). You can connect
             over home Wi-Fi / WireGuard VPN or via a public HTTPS / DynDNS address with optional
             <code>SPKI-SHA256</code> leaf pinning; device settings always stay local.
@@ -430,7 +430,7 @@
             links straight to app permission settings). Secondary devices pair either in person via
             <strong>Show QR code</strong> and the built-in offline scanner (<strong>Scan QR code</strong> with
             optional <code>CAMERA</code> permission) or remotely via a local <code>.diapair</code> file—both
-            protected by a 5-minute 6-digit one-time PIN (no clipboard). While a group is active, DiaRenew
+            protected by a 5-minute 6-digit one-time PIN (no clipboard). While a group is active, DiaCare
             silently syncs in the background every 15 minutes and also runs an immediate 5-second manual sync
             (without the 15-second foreground throttle) whenever you swipe down in <em>Overview</em>,
             <em>Components</em>, or <em>History</em>, showing a specific notice banner if local network permission
@@ -481,7 +481,7 @@
     <section class="callout callout--info section-block" role="note" aria-labelledby="guide-medical-title">
       <h2 id="guide-medical-title">Intended Use Notice (Non-Medical Tool)</h2>
       <p>
-        DiaRenew is solely a personal utility for organizing and documenting self-defined consumable replacement
+        DiaCare is solely a personal utility for organizing and documenting self-defined consumable replacement
         schedules. It provides no medical advice and does not replace consultation with healthcare professionals
         or medical device manufacturer instructions. For full details on local data handling, please read the
         <a href="../privacy/">Privacy Policy</a>.
@@ -491,7 +491,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>DiaRenew · Android App (<code>de.diarenew.app</code>)</p>
+      <p>DiaCare · Android App (<code>de.diacare.app</code>)</p>
       <nav aria-label="Legal and documentation links">
         <ul class="footer-links">
           <li><a href="./" aria-current="page">How It Works</a></li>

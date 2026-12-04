@@ -1,6 +1,6 @@
-# DiaRenew GitHub Pages (`site/`)
+# DiaCare GitHub Pages (`site/`)
 
-Statische, zweisprachige Webseite (Deutsch & Englisch) für die Android-App **DiaRenew** (`de.diarenew.app`) – bestehend aus Startseite, ausführlicher Funktionsanleitung, Datenschutzerklärung und Impressum im *Modern-Medical*-Designsystem inklusive sprachspezifischer Feature-Grafiken (`site/assets/feature-graphic-{de,en}-1024x500.png`) und lokaler Light-/Dark-Screenshots (`site/assets/screens/`), ohne Cookies, Tracking oder externe Ressourcen.
+Statische, zweisprachige Webseite (Deutsch & Englisch) für die Android-App **DiaCare** (`de.diacare.app`) – bestehend aus Startseite, ausführlicher Funktionsanleitung, Datenschutzerklärung und Impressum im *Modern-Medical*-Designsystem inklusive sprachspezifischer Feature-Grafiken (`site/assets/feature-graphic-{de,en}-1024x500.png`) und lokaler Light-/Dark-Screenshots (`site/assets/screens/`), ohne Cookies, Tracking oder externe Ressourcen.
 
 ## 1. Seitenstruktur & Play-Store-URLs
 
@@ -51,6 +51,6 @@ Die Play-Store-Datenschutz-URLs lauten anschließend:
 - Englisch: `https://<nutzername>.github.io/<repo>/en/privacy/`
 
 ### Variante B: Separates öffentliches Repository (empfohlen bei privatem App-Repository)
-1. Neues öffentliches Repository auf GitHub anlegen (z. B. `dia-renew-pages`).
+1. Neues öffentliches Repository auf GitHub anlegen (z. B. `dia-care-pages`).
 2. Den **Inhalt** des Ordners `site/` in den `main`-Branch dieses neuen Repositories pushen.
 3. Unter **Settings → Pages → Build and deployment** `Deploy from a branch` mit `main` / `/ (root)` aktivieren.
