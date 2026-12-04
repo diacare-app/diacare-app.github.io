@@ -80,9 +80,9 @@
         </p>
         <p>Die gesamte App gliedert sich in vier feste Bereiche in der unteren Navigationsleiste:</p>
         <ul>
-          <li><strong>Übersicht:</strong> Zeigt alle aktiven Komponenten sortiert nach Dringlichkeit, Zählkacheln für <em>Aktiv</em>, <em>Heute</em> und <em>Überfällig</em> sowie Schnellaktionen für Start und Wechsel.</li>
-          <li><strong>Komponenten:</strong> Verwaltet aktive und deaktivierte Komponenten über den Segment-Umschalter <em>Aktiv (N)</em> / <em>Inaktiv (N)</em> und den mittigen <strong>+</strong>-Button.</li>
-          <li><strong>Historie:</strong> Protokolliert jeden bestätigten oder rückgängig gemachten Wechsel chronologisch in Tagesgruppen – inklusive erhaltener Snapshots gelöschter Komponenten sowie Einzel-Löschfunktion im Detaildialog.</li>
+          <li><strong>Übersicht:</strong> Zeigt alle aktiven Komponenten sortiert nach Dringlichkeit, Zählkacheln für <em>Aktiv</em>, <em>Heute</em> und <em>Überfällig</em> sowie Schnellaktionen für Start und Wechsel; Wischen nach unten aktualisiert Fälligkeiten, Hinweise und ggf. den Familien-Sync.</li>
+          <li><strong>Komponenten:</strong> Verwaltet aktive und deaktivierte Komponenten über den Segment-Umschalter <em>Aktiv (N)</em> / <em>Inaktiv (N)</em> und den mittigen <strong>+</strong>-Button inklusive Aktualisierung per Nach-unten-Wischgeste unter Erhalt des gewählten Segments.</li>
+          <li><strong>Historie:</strong> Protokolliert jeden bestätigten oder rückgängig gemachten Wechsel chronologisch in Tagesgruppen – inklusive Aktualisierung per Nach-unten-Wischgeste unter Erhalt aktiver Filter, Snapshots gelöschter Komponenten sowie Einzel-Löschfunktion im Detaildialog.</li>
           <li><strong>Einstellungen:</strong> Konfiguriert Erinnerung und Alarm getrennt, den Alarmton, die Darstellung, verschlüsselte Backups (<em>Daten &amp; Sicherung</em>), den optionalen <em>Familien-Sync</em> sowie die vollständige Löschung aller lokalen Daten.</li>
         </ul>
       </div>
@@ -165,9 +165,11 @@
           </ul>
           <p>
             Jede Komponente behält ihren eigenen Zyklus – der Wechsel einer Komponente verändert niemals die
-            Termine anderer Komponenten. Sollte die Systemuhr des Smartphones vor dem zuletzt gespeicherten
-            Wechsel liegen, weist ein Warnbanner auf der Übersicht darauf hin, ohne Termine stillschweigend zu
-            verändern.
+            Termine anderer Komponenten. Per Nach-unten-Wischgeste (auch auf einer leeren Start- oder
+            Filteransicht) prüft DiaRenew Status, „Heute“-Tagesgruppen und Hinweise gegen die aktuelle
+            Geräteuhr neu und stößt bei aktivem Familien-Sync ohne Wartezeit einen Abgleich (max. 5 s) an.
+            Sollte die Systemuhr des Smartphones vor dem zuletzt gespeicherten Wechsel liegen, weist ein
+            Warnbanner auf der Übersicht darauf hin, ohne Termine stillschweigend zu verändern.
           </p>
         </div>
 
@@ -314,7 +316,8 @@
           <p>
             Im Tab <strong>Historie</strong> werden alle dokumentierten Wechsel chronologisch nach Tagen gruppiert
             dargestellt. Über die Filterchips am oberen Rand wechselst du zwischen <em>Alle Komponenten</em> und
-            einzelnen Komponenten; existiert eine aktuell gefilterte Komponente nach dem Löschen oder einem
+            einzelnen Komponenten; ein Wischen nach unten aktualisiert Tagesgruppen („Heute“) und Sync-Daten unter
+            Erhalt des gewählten Filters, und existiert eine gefilterte Komponente nach dem Löschen oder einem
             Sync-Abgleich nicht mehr, springt der aktive Filter sauber auf <em>Alle Komponenten</em> zurück.
           </p>
           <p>
@@ -436,7 +439,10 @@
             und integriertem Offline-Scanner (<strong>QR-Code scannen</strong> mit optionaler
             <code>CAMERA</code>-Berechtigung) oder aus der Ferne per <code>.diapair</code>-Datei – jeweils mit
             einem 5 Minuten gültigen 6-Ziffern-Einmal-PIN (ohne Zwischenablage). Bei aktiver Gruppe gleicht
-            DiaRenew automatisch alle 15 Minuten still im Hintergrund ab; Member-Key-Binding schützt die
+            DiaRenew automatisch alle 15 Minuten still im Hintergrund ab und startet zusätzlich per
+            Nach-unten-Wischgeste in <em>Übersicht</em>, <em>Komponenten</em> oder <em>Historie</em> ohne
+            15-Sekunden-Sperre einen maximal 5 Sekunden dauernden manuellen Abgleich (mit Hinweisbanner bei
+            fehlender lokaler Netzwerkberechtigung oder unerreichbarem Server); Member-Key-Binding schützt die
             Schlüsselverteilung, ein Widerruf rotiert den Gruppenschlüssel (<code>Schlüsselepoche + 1</code>),
             und <em>Sync-Gruppe verlassen</em> bzw. <em>Nur lokal trennen</em> erhält alle lokalen Fachdaten.
           </p>

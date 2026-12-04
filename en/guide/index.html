@@ -80,9 +80,9 @@
         </p>
         <p>The app is organized into four top-level tabs in the bottom navigation bar:</p>
         <ul>
-          <li><strong>Overview:</strong> Displays all active components sorted by urgency, summary tiles for <em>Active</em>, <em>Today</em>, and <em>Overdue</em>, and quick start or replacement actions.</li>
-          <li><strong>Components:</strong> Manages active and inactive components via the <em>Active (N)</em> / <em>Inactive (N)</em> segmented toggle and the centered <strong>+</strong> button.</li>
-          <li><strong>History:</strong> Logs every confirmed or undone replacement chronologically grouped by day—including preserved snapshots of deleted components and single-entry deletion in the detail dialog.</li>
+          <li><strong>Overview:</strong> Displays all active components sorted by urgency, summary tiles for <em>Active</em>, <em>Today</em>, and <em>Overdue</em>, and quick start or replacement actions; swiping down refreshes due states, banners, and Family Sync.</li>
+          <li><strong>Components:</strong> Manages active and inactive components via the <em>Active (N)</em> / <em>Inactive (N)</em> segmented toggle and the centered <strong>+</strong> button, including pull-to-refresh while preserving the selected segment.</li>
+          <li><strong>History:</strong> Logs every confirmed or undone replacement chronologically grouped by day—including pull-to-refresh while preserving active filters, preserved snapshots of deleted components, and single-entry deletion in the detail dialog.</li>
           <li><strong>Settings:</strong> Configures reminders and alarms independently, alarm tones, app appearance, encrypted backups (<em>Data &amp; Backup</em>), optional <em>Family Sync</em>, and full local data deletion.</li>
         </ul>
       </div>
@@ -165,8 +165,10 @@
           </ul>
           <p>
             Each component owns an independent cycle—replacing one component never alters another component’s
-            due date. If the device clock is set earlier than a stored replacement, a warning banner informs you
-            without silently changing scheduled dates.
+            due date. Swiping down on Overview, Components, or History (including empty-state cards) re-evaluates
+            due statuses, “Today” groupings, and banners against the device clock and triggers an immediate
+            5-second Family Sync when configured. If the device clock is set earlier than a stored replacement, a
+            warning banner informs you without silently changing scheduled dates.
           </p>
         </div>
 
@@ -308,7 +310,8 @@
         <div class="guide-text">
           <p>
             The <strong>History</strong> tab lists all logged replacements chronologically grouped by date.
-            Filter chips at the top let you switch between <em>All components</em> and individual components; if
+            Filter chips at the top let you switch between <em>All components</em> and individual components;
+            pulling down updates day groups (“Today”) and synced entries while keeping the selected filter, and if
             a currently filtered component no longer exists after deletion or sync, the active filter resets
             cleanly to <em>All components</em>.
           </p>
@@ -428,8 +431,11 @@
             <strong>Show QR code</strong> and the built-in offline scanner (<strong>Scan QR code</strong> with
             optional <code>CAMERA</code> permission) or remotely via a local <code>.diapair</code> file—both
             protected by a 5-minute 6-digit one-time PIN (no clipboard). While a group is active, DiaRenew
-            silently syncs in the background every 15 minutes; member key binding protects key distribution,
-            revoking a device rotates the group key (<code>epoch + 1</code>), and <em>Leave sync group</em> or
+            silently syncs in the background every 15 minutes and also runs an immediate 5-second manual sync
+            (without the 15-second foreground throttle) whenever you swipe down in <em>Overview</em>,
+            <em>Components</em>, or <em>History</em>, showing a specific notice banner if local network permission
+            is missing or the server is unreachable; member key binding protects key distribution, revoking a
+            device rotates the group key (<code>epoch + 1</code>), and <em>Leave sync group</em> or
             <em>Disconnect locally</em> keeps all local data intact.
           </p>
         </div>
